@@ -49,49 +49,103 @@
 \newcommand*\circled[1]{\tikz[baseline=(char.base)]{
 	\node[shape=circle,draw,inner sep=0.75pt] (char) {#1};}}
 
+{\fontsize{10pt}{12pt}\selectfont
 \noindent
-\emph{My research focuses on building secure and reliable software systems.}
-The same complexity that makes modern software useful also hides failures:
-cloud APIs require long sequences of operations, machine-learning frameworks
-cross language and hardware boundaries, and operating systems expose broad
-interfaces to untrusted code. AI coding agents will create and modify software
-at still greater speed. My research addresses the resulting security and
-reliability challenge in three connected ways: \emph{discovering errors through
-automated testing}, \emph{limiting their consequences through systems
-hardening}, and \emph{prioritizing remediation using evidence from running
-software}. I build systems that turn these ideas into deployable tools and
-measure them against real applications.
+My research focuses on building trustworthy software systems. Software
+underpins virtually every aspect of modern society, from the economy and
+politics to science and education. Today's software systems, however, are
+large, complex conglomerates of components that span multiple layers of
+abstraction---from operating systems and third-party libraries to cloud
+services and the applications people use---and are often developed and
+maintained by different teams or organizations that may make incompatible
+assumptions about how the components should interact. Generative AI further
+accelerates software development by producing substantial amounts of seemingly
+functional code from informal natural-language specifications, making it
+harder for testing and review to keep pace. As a result, ensuring that software
+remains trustworthy in the face of accidental failures and deliberate attacks
+is increasingly important. How can we systematically uncover hidden defects
+that may cause failures or enable attacks? How can we defend against entire
+classes of attacks, including those exploiting unknown vulnerabilities? How
+should we manage the risks of known vulnerabilities until patches can be
+applied?
 
-My research method begins with the behavior of real software. An API
-specification does not describe every state a cloud service can enter; a
-high-level ML interface does not reveal which native or GPU kernel will run;
-and a standard OS interface may not express the abstractions an application
-actually needs. I measure these gaps, then use the structure I uncover to
-build tests that reach otherwise hidden behavior. RESTler uses request
-dependencies and response feedback, IvySyn and FuzzWarp cross language and
-device boundaries, and my POSIX study measures how applications use OS
-interfaces in practice. The common goal is to produce evidence that a
-developer can reproduce and act on.
+Over the past decade, my research has sought to address these questions through
+three complementary efforts: \textbf{automated software testing},
+\textbf{software hardening}, and \textbf{vulnerability management}. In
+automated software testing, I develop techniques that uncover bugs and provide
+actionable evidence for their repair, in systems ranging from cloud services
+to deep learning frameworks. In software hardening, I develop systematic
+defenses against classes of attacks across operating systems, applications,
+and machine learning models, even when vulnerabilities remain unknown. In
+vulnerability management, I use evidence from deployed software to help
+developers prioritize known vulnerabilities and select appropriate remedies
+while fixes are prepared and deployed.
 
-Discovery also informs protection. EPF exposes how a kernel interface can
-undermine isolation, while SysXCHG, FineIBT, and Eclipse narrow privileges or
-block exploit paths without requiring every bug to be removed first. At
-Lacework, I applied the same empirical approach to remediation: runtime
-package activity helps teams decide which known vulnerabilities need
-attention now. Across these projects, I seek mechanisms that can be
-implemented in existing systems, measured for cost and effectiveness, and
-used beyond a research prototype.
+My work on automated testing seeks to uncover failures that require
+understanding a system's interfaces, internal structure, and execution state.
+During my Ph.D. at Columbia and internships at Microsoft Research,
+I co-developed \textbf{RESTler}~\cite{restler}, the first stateful REST API
+fuzzer, which infers request dependencies and uses response feedback to explore
+cloud service states. RESTler has found hundreds of bugs in Microsoft
+production services. I extended this work with security-property
+checkers~\cite{restler2} and learning-based mutations in
+\textbf{Pythia}~\cite{pythia}. With my collaborators, I also developed
+\textbf{Cynthia}~\cite{cynthia}, which combines differential testing with
+constraint-based data generation to expose incorrect query translations in
+object-relational mapping systems, and \textbf{FairTest}~\cite{fairtest},
+which detects unwarranted associations in data-driven applications. To test
+the software infrastructure underlying machine learning, I co-developed
+\textbf{IvySyn}~\cite{ivysyn}, which turns native-code failures into Python
+programs demonstrating their reachability through high-level APIs, and
+\textbf{FuzzWarp}~\cite{fuzzwarp}, which targets GPU kernels and detects
+device-specific memory errors. These systems uncovered vulnerabilities in
+TensorFlow and PyTorch, including 39 CVEs from IvySyn and 99 previously unknown
+GPU memory-safety bugs from FuzzWarp. My current work extends stateful testing
+to satellite communications through \textbf{StratoFuzz}~\cite{stratofuzz},
+using executable protocol models to generate cryptographically valid messages
+and identify violations of protocol specifications.
 
-This agenda has developed across academic and industrial settings. My
-doctoral work at Columbia and Microsoft Research taught me to make testing
-follow the state of a real cloud service rather than isolated API calls. At
-Brown, I extended that attention to execution context across language,
-device, kernel, and hardware boundaries, and worked on defenses that remain
-practical in existing software stacks. At Lacework, I saw how deployment
-changes the question from whether a vulnerability exists to which finding a
-team should address first. Together, these experiences have shaped my aim to
-make security research useful at each stage, from discovering a failure to
-deploying a fix.
+My work on hardening develops systematic protections that remain useful when
+testing leaves exploitable defects undiscovered. With collaborators at Brown,
+I co-designed \textbf{Eclipse}~\cite{eclipse}, which uses compiler-inserted
+data dependencies to prevent speculative execution from abusing corrupted
+pointers. Eclipse protects applications and the Linux kernel against
+speculative memory-error abuse on x86-64 and ARM. I also co-developed
+\textbf{SysXCHG}~\cite{sysxchg}, which adapts system-call permissions across
+program executions to enforce least privilege, and
+\textbf{FineIBT}~\cite{fineibt}, which strengthens hardware-assisted
+control-flow integrity across shared libraries. FineIBT was adopted by Intel,
+and a variant entered the Linux kernel. In \textbf{EPF}~\cite{epf}, we
+identified how verified BPF programs could conceal kernel exploitation
+payloads and developed defenses protecting BPF code and execution. This
+approach to hardening also encompasses learned components whose predictions
+affect security and safety. I co-developed \textbf{PixelDP}~\cite{pixeldp},
+connecting differential privacy with certified robustness against bounded
+adversarial input perturbations and scaling this protection to large neural
+networks. Within that project, I designed and implemented an architecture that
+places a small hardened model before an existing trained model. My current
+work on \textbf{Mystes}~\cite{mystes} combines binary rewriting and hardware
+protection keys to provide efficient, secure system-call interposition for
+unmodified Linux applications.
+
+My industry work at Lacework and Crash Override grounds the third effort in
+the practical challenge of managing known vulnerabilities in deployed software.
+Discovery and disclosure begin a period in which affected systems can remain
+exposed while developers identify suitable fixes and operators deploy them.
+At Lacework, I helped develop the \textbf{Code-Aware Agent
+(CAA)}~\cite{caa}, which uses runtime package activity to help prioritize
+vulnerability remediation. I also co-invented the \textbf{Vulnerability
+Remediation Recommendation System}~\cite{caa_patent}, which maps vulnerable
+packages to upgrade recommendations and organizes the alternatives in a
+version graph. This work addresses how to choose upgrades that repair
+vulnerabilities while limiting disruptive version changes. My goal is to
+connect discovery, protection, and remediation so execution evidence guides
+immediate risk reduction and lasting repairs. Next, I summarize the practical
+impact of my work, develop these research directions, and outline my plans for
+advancing trustworthy software systems.
+\par}
+\addvspace{\baselineskip}
+\Needspace{4\baselineskip}
 
 {\noindent$\blacktriangleright$~\textbf{Impact and Technology Transfer.}}
 \textbf{RESTler}~\cite{restler,restler2}, the first stateful REST API fuzzer,
@@ -102,46 +156,29 @@ Bing services, and Microsoft open-sourced it in 2020.
 upstreamed to the Linux kernel. At Lacework, I helped develop
 \textbf{Code-Aware Agent (CAA)}~\cite{caa}, which brings continuous package
 activity monitoring into production vulnerability prioritization. A reported
-study of 2,428 machines found that 79\% of vulnerable packages were inactive
+study of 2,428 machines found that 79\% of distinct vulnerable packages were inactive
 during its observation period, showing the practical value of runtime context.
 
 The tools also prompted concrete fixes in widely used software.
-\textbf{IvySyn}~\cite{ivysyn} helped TensorFlow and PyTorch developers
-identify and fix 61 previously unknown vulnerabilities, resulting in 39 CVEs.
+\textbf{IvySyn}~\cite{ivysyn} identified 61 previously unknown
+vulnerabilities in TensorFlow and PyTorch, resulting in 39 CVEs and fixes
+by framework developers.
 \textbf{FuzzWarp}~\cite{fuzzwarp} found 99 previously unknown GPU-specific
-memory-safety bugs in those frameworks; at the time of publication, 62 had
-been acknowledged and 37 had been fixed or had approved fixes.
+memory-safety bugs in those frameworks. Of these, 62 had been acknowledged
+and 37 had been fixed or had approved fixes.
 \textbf{Cynthia}~\cite{cynthia} found 28 bugs in five object-relational
 mapping systems; 25 were confirmed, 20 were fixed, and three were marked as
 release blockers. These results illustrate why I pair automated discovery
 with reproducible reports and direct engagement with maintainers.
-\pagebreak
-
 \section{Automated Software Testing}
-XXX My work on automated software testing follows a model-based principle:
-RESTler~\cite{restler,restler2}
-IvySyn~\cite{ivysyn}
-FuzzWarp~\cite{fuzzwarp}
-StratoFuzz~\cite{stratofuzz}
-FairTest~\cite{fairtest}
-Cynthia~\cite{cynthia}
-Pythia~\cite{pythia}
-effective tests must capture the state, dependencies, execution context, or
-expected behavior that shape a system's response. Specifications, feedback,
-and executable models guide valid sequences through cloud APIs and satellite
-p rotocols; control of execution paths brings tests to native and GPU kernels;
-p rotocols; control of execution paths brings tests to native and GPU kernels;
-p rotocols; control of execution paths brings tests to native and GPU kernels;
-p rotocols; control of execution paths brings tests to native and GPU kernels;
-p rotocols; control of execution paths brings tests to native and GPU kernels;
-p rotocols; control of execution paths brings tests to native and GPU kernels;
-and abstract queries, targeted data, and statistical models reveal silent
+My work on automated testing uses the state, dependencies, and execution
+context of a system to reach behavior that simpler tests miss. Specifications,
+feedback, and executable models guide valid sequences through cloud APIs and
+satellite protocols. Control of execution paths brings tests to native and GPU
+kernels. Abstract queries, targeted data, and statistical models reveal silent
 correctness and fairness failures. Across these settings, I use system
 structure to make exploration tractable and produce reproducible evidence
 that developers can act on.
-XXX
-
-% Change th my collaborators and I....
 
 \project{RESTler}{restler}
 During my Ph.D., along with collaborators at Microsoft Research, we introduced
@@ -154,14 +191,14 @@ by earlier requests. A fuzzer must, therefore, generate request sequences that
 establish the state needed to reach failures missed by isolated tests. RESTler
 analyzes an OpenAPI specification to infer producer-consumer dependencies:
 for example, a request that creates a project produces an identifier needed by
-later requests that create branches or issues within that project. It, then,
+later requests that create branches or issues within that project. It then
 combines this static structure with dynamic feedback from service responses,
 reusing resource identifiers and pruning sequences that the service rejects.
 Our evaluation showed that both dependency inference and response feedback were
 necessary to explore deeply while controlling the combinatorial search space.
 This work
 established a way to automatically test cloud services through their APIs.
-Since 2017, \textbf{\texttt{RESTler}} is used internally by multiple Microsoft
+Since 2017, \textbf{\texttt{RESTler}} has been used internally by multiple Microsoft
 teams for security, reliability, and functional correctness testing,
 and has found hundreds of bugs in multiple production O365, Azure, and Bing
 cloud services.
@@ -190,15 +227,15 @@ disclosure, and denial of service.
 \project{Pythia}{pythia}
 RESTler's generated grammars preserve request structure and dependencies, but
 inherently use fixed fuzzing dictionaries of strings and numbers, which limit
-the set of malformed value combinations that can be explore. To address this,
+the set of malformed value combinations that can be explored. To address this,
 I co-developed Pythia, which uses a statistical model to learn common usage
-patterns of a target service REST API from structurally valid seed inputs, and
+patterns of a target service's REST API from structurally valid seed inputs, and
 then generates learning-based mutations by injecting a small amount of noise
 deviating from common usage patterns, while still maintaining syntactic validity.
 Pythia's mutation strategy helps generate grammatically valid test cases, and
 coverage-guided feedback helps prioritize the test cases that are more likely
 to find bugs. 
-Experimental evaluation on GitLab, Mastodon, and Spree, showed that
+Experimental evaluation on GitLab, Mastodon, and Spree showed that
 Pythia increased coverage after baseline stateful fuzzing had plateaued, and
 also found $29$ new bugs. This work demonstrated how
 to use learning to expand fuzzing domains, while preserving the structure
@@ -208,7 +245,7 @@ needed to reach deeper application logic.
 Deep-learning frameworks expose native C/C++ kernels through managed-language
 interfaces, and missing checks or inconsistent assumptions between the layers of
 native and managed languages can let untrusted inputs reach memory-unsafe code.
-To address this, along with collaborators from Brown university, we
+To address this, along with collaborators from Brown University, we
 introduced a two-fold bottom-up testing approach, implemented in
 our IvySyn framework. IvySyn leverages the statically-typed nature of native
 APIs in order to automatically perform type-aware mutation-based fuzzing
@@ -222,15 +259,15 @@ can target through various high-level APIs. Our evaluation showed that IvySyn
 significantly outperforms past approaches, both in terms of efficiency and
 effectiveness, in finding vulnerabilities in popular DL frameworks. We used
 IvySyn to test TensorFlow and PyTorch, and helped the TensorFlow and PyTorch
-framework developers to identify and fix 61 previously-unknown security
+framework developers to identify 61 previously unknown security
 vulnerabilities ($39$ unique CVEs assigned), implicitly and explicitly
 affecting millions, if not billions, of users worldwide.
 
 \project{FuzzWarp}{fuzzwarp}
 Our recent FuzzWarp work extends IvySyn's bottom-up testing approach to target
 GPU kernels, while directly controlling the host-to-GPU execution path. FuzzWarp
-first verifies that each test input reaches the intended target kernel, which was
-a critical shortcoming of all prior work: in our baseline campaigns, 29--44\%
+first verifies that each test input reaches the intended target kernel, addressing
+a limitation exposed in our evaluation of earlier fuzzers: in our baseline campaigns, 29--44\%
 of test inputs generated from existing fuzzers did not reach the target GPU kernels.
 To address this, FuzzWarp allocates each mutated
 tensor through the framework's allocator on the device the kernel expects,
@@ -239,30 +276,28 @@ Sanitizer to attribute asynchronous memory faults to their triggering inputs.
 FuzzWarp employs mutations that target dimension-product overflows, boundary values, and
 zero-dimension tensors, and akin to IvySyn, it also lifts low-level
 failures into reproducible Python API proof-of-vulnerability snippets. Across
-multiple TensorFlow versions, FuzzWarp consistently outperformed state-of-the-art
+TensorFlow and PyTorch, FuzzWarp consistently outperformed existing
 deep-learning fuzzers
 and uncovered $99$ previously unknown GPU-specific memory-safety bugs in
-TensorFlow and PyTorch ($62$ confirmed; $37$ fixed).
+TensorFlow and PyTorch ($62$ acknowledged and $37$ fixed or with approved fixes).
 
 \project{StratoFuzz}{stratofuzz}
-Space missions depend on communication stacks that
-preserve the confidentiality, integrity, and availability of their
-data links. Testing these stacks remains difficult, however,
-because message validity depends on hidden state and inter-
-layer temporal dependencies; while reaching deeper states
-requires longer test sequences, whose number grows expo-
-nentially with length. Along with collaborators from TU Delft,
-we introduced StratoFuzz, a framework for black-box testing
-of complete, stateful protocol stacks for satellite communication. Our key
-observation is that a single executable, model of an entire such stack, can
-serve as (1) a message generator, (2) a correctness oracle, and (3) a proxy for
-the recipient' s state. Compared against AFLNet and StateAFL, StratoFuzz
-achieved significantly higher line coverage than AFLNet and StateAFL. Neither
-baseline reported a finding because their mutations failed to preserve the
-inter-layer temporal dependencies needed to reach deeper protocol states.
-By contrast, StratoFuzz found 29 previously unknown bugs (23 confirmed; one CVE
-assigned), most requiring complex multi-message sequences in order to be
-triggered
+Space missions depend on communication stacks that preserve the confidentiality,
+integrity, and availability of their data links. Testing these stacks is
+difficult because protected message fields depend on cryptographic state and
+message validity depends on earlier exchanges across protocol layers. With my
+collaborators, I co-developed StratoFuzz, a framework for black-box differential
+testing of complete, stateful satellite communication stacks. A single
+executable model serves as a message generator, a correctness oracle, and a
+proxy for the recipient's state. It generates cryptographically valid messages,
+checks responses against protocol specifications, and guides exploration toward
+new abstract states. We instantiated StratoFuzz for a complete CCSDS stack
+protected by Space Data Link Security, covering ground and space segments.
+Across four versions of NASA's CryptoLib, it uncovered 29 previously unknown
+bugs, including nine security-relevant bugs and one assigned CVE. Most required
+complex multi-message sequences to trigger. StratoFuzz achieved higher line
+coverage than AFLNet and StateAFL, including when those baselines received
+StratoFuzz-generated seeds. This work is currently under submission.
 
 \project{Cynthia}{cynthia}
 ORMs can silently return incorrect query results, yet their distinct APIs and
@@ -296,11 +331,12 @@ bias against older users in a predictive health application and offensive
 racial labels in an image tagging application.
 
 \section{Systematic Software Hardening}
-XXX Testing will never find every defect. My hardening work therefore narrows the
-authority available to compromised code and blocks exploit paths even when a
-memory error remains. With collaborators at Brown, I have used compiler
-instrumentation and existing OS and processor mechanisms to make these defenses
-practical for deployed software.
+Testing exposes defects that developers can repair, while hardening constrains
+what an attacker can accomplish through defects that remain. My work develops
+protections against classes of attacks using compiler instrumentation and
+existing operating system and processor mechanisms. This effort spans native
+software and machine learning models, where adversarial inputs can undermine
+security even when the implementation executes as intended.
 
 \project{SysXCHG}{sysxchg}
 Linux programs inherit access to a broad system-call interface, giving 
@@ -320,37 +356,43 @@ adversaries from tampering with exec filters and escalating their privileges,
 SysXCHG leverages Linux's Integrity Measurement Architecture (IMA) to
 authenticate filter-carrying binaries. Additionally, to address performance
 limitations in seccomp-BPF's filter installation procedure, we introduced
-\texttt{xfilter}:  a mechanism for fast filtering using a process-specific
-view of the kernel's syscall table where filtering is performed.
-filter exchanging incurs negligible performance overhead in the
-Our evaluation showed that the SysXCHG filter exchanging
-design is performant, incurring $\le 1.71\%$ slowdown on real-world
-programs in the PaSH benchmark suite, as well as effective, blocking
-vast amounts of extraneous functionality, including security-critical
-syscalls, which the current design of seccomp-BPF is unable to.
+\texttt{xfilter}, a mechanism for fast filter installation and enforcement
+using a process-specific view of the kernel's system-call table.
+Our evaluation showed that SysXCHG with xfilter is performant, incurring $\le 1.71\%$ slowdown on real-world
+programs in the PaSH benchmark suite, while removing
+excess system-call permissions, including security-critical calls, across
+program executions.
 
 \project{Eclipse}{eclipse}
-Memory corruption and speculative execution have often been studied separately,
-yet attacks can combine them to defeat mitigations such as address-space
-randomization and pointer authentication.
-Speculative Memory-error Abuse (SMA) attacks, however, combine memory
-corruption vulnerabilities with Spectre-like primitives. Using SMA, an
-attacker can leak sensitive program information and defeat a wide variety of
-memory-corruption mitigations, including (K)ASLR, software-based XOM,
-and even ARM PA, eventually carrying out an end-to-end (architecturally-visible)
-exploit. My collaborators and I developed Eclipse,
-a novel protection scheme against
-SMA attacks. Eclipse works by propagating artificial data dependencies onto
-sensitive data, preventing the CPU from using attackercontrolled data
-during speculative execution. We demonstrate that
-Eclipse provides comprehensive protection against speculativeprobing
-and PACMAN-style attacks, two prominent examples of
-SMA attacks that target both the x86(-64) and ARM architectures.
-We evaluate the performance of Eclipse on x86-64 and demonstrate that
-it introduces minimal overhead, compared to alternative
-hardening approaches, incurring $\approx 0$--$9.5\%$ slowdown on SPEC
-CPU 2017, up to $8.6\%$ slowdown in real-world applications, and
-negligible overhead in the Linux kernel.
+Speculative memory-error abuse attacks combine memory corruption with transient
+execution to defeat protections such as address-space randomization and pointer
+authentication. My collaborators and I co-designed and implemented Eclipse,
+a compiler-assisted defense against this attack class. Its instrumentation
+links the target pointers of vulnerable indirect branches to preceding branch
+conditions through artificial data dependencies. These dependencies prevent
+a mispredicted path from using a corrupted pointer before the relevant
+condition resolves. We demonstrated protection against Speculative Probing
+and PACMAN-style attacks on x86-64 and ARM, including an attack that reveals
+kernel address randomization. On x86-64, our evaluation measured approximately
+0--9.5\% slowdown on SPEC CPU2017, up to 8.6\% on the real-world applications
+tested, and negligible overhead in the Linux kernel.
+
+\project{FineIBT}{fineibt}
+Intel's Indirect Branch Tracking (IBT) restricts indirect calls and jumps to
+marked entry points, but does not distinguish which marked target is
+appropriate for a particular transfer. Supporting shared libraries makes this
+policy especially permissive, because exported functions must also be marked.
+With collaborators at Brown and Intel, I co-developed FineIBT to enforce
+finer-grained control-flow integrity (CFI) on top of this hardware mechanism.
+Compact instrumentation passes a policy identifier at an indirect call and
+checks it at the target, preventing transfers to functions outside the allowed
+class. The enforcement mechanism is independent of how the policy is derived,
+so different analyses and CFI granularities can use the same instrumentation.
+We implemented FineIBT in LLVM on Linux and evaluated both performance and
+compatibility with modern software features. Slowdowns were at most 1.94\%
+on SPEC CPU2017 and $1.92\%$ on the real-world applications tested, outperforming
+Clang-CFI. FineIBT demonstrates how modest software instrumentation can turn
+a coarse hardware primitive into a more precise, deployable defense.
 
 \project{EPF}{epf}
 The OS kernel is a particularly attractive target for adversaries,
@@ -381,50 +423,50 @@ encode code-reuse payloads, thereby facilitating their injection into
 kernel space. Fundamentally, both attacks exploit the ability to conceal 
 malicious payloads within seemingly benign BPF programs that pass 
 verification.
+We then developed defenses that separate BPF instructions from kernel data and
+protect BPF control flow, addressing the ways these attacks bypass existing
+kernel isolation mechanisms.
 
 
 \project{PixelDP}{pixeldp}
-Intro about ml robustness, and the citations of pixeldp...
-XXX Adversarial examples can make a neural network misclassify a slightly altered
-input. With collaborators at Columbia, I helped develop PixelDP, which uses
+Machine learning models increasingly make decisions in applications such as
+autonomous driving, malware classification, and face recognition. Their
+susceptibility to adversarial inputs calls for systematic protection alongside
+hardening of the software that executes them. With collaborators at Columbia,
+I co-developed PixelDP, which connects robustness to adversarial examples with
+differential privacy (DP). PixelDP adds calibrated noise to a part of the model
+with bounded sensitivity, limiting how much the distribution of prediction
+scores can change under a bounded input perturbation. DP's post-processing
+property preserves the bound through subsequent computation. At inference
+time, repeated randomized evaluations and confidence bounds support certificates
+for individual predictions, establishing robustness to any attack within a
+specified perturbation radius. We evaluated PixelDP on five datasets, including
+ImageNet with Inception-v3, demonstrating that certification can scale to large
+networks. I also conceived, designed, and implemented a deployment architecture
+that places a small hardened model before an existing trained classifier. This
+work extends systems hardening to the behavior of learned components while
+making the tradeoffs among accuracy, noise, and certified radius explicit.
 
-Deep neural networks (DNNs) support applications such as autonomous driving,
-malware detection, and face recognition, where a mistaken prediction can have
-serious consequences. Yet an adversary can sometimes change a correct prediction
-by making only a small alteration to the input. A subtle change to a traffic
-sign, for example, could cause a vision system to assign it the wrong label.
-These adversarial examples have prompted a succession of attacks and defenses,
-but many defenses offer only empirical protection and fail against stronger
-attacks. Certified defenses provide mathematical guarantees against bounded
-perturbations, although earlier methods have struggled to scale to large
-datasets or accommodate diverse network architectures.
+\project{Mystes}{mystes}
+System-call interposition supports security enforcement and compatibility, but
+an interposer running inside an application must remain protected even if the
+application is compromised. With my collaborators, I co-designed and
+co-implemented Mystes for unmodified Linux applications. Mystes combines
+complementary Linux interposition interfaces for comprehensive mediation,
+binary rewriting for efficient interception, and hardware protection keys to
+isolate the interposer's state. Case studies include adaptive system-call
+filtering, enhanced execute-only memory, and integration of a user-space TCP/IP
+stack. In our evaluation, Mystes blocked all tested attacks while approaching
+the performance of interposers that provide weaker isolation. This work is
+currently under submission.
 
-We present PixelDP, a certified defense based on a connection between
-adversarial robustness and differential privacy (DP). PixelDP treats input
-features, rather than training records, as the units whose changes must have
-a bounded effect. It adds calibrated noise to a sensitivity controlled part
-of a model, limiting how much the distribution of prediction scores can change
-under a norm bounded perturbation. DP's post processing property preserves this
-bound through the rest of the network. The defense can therefore be incorporated
-into different architectures or placed in an autoencoder before an existing
-classifier. At inference time, PixelDP uses repeated randomized evaluations
-and confidence bounds to estimate class scores. It certifies an individual
-prediction when the leading class remains ahead of every alternative throughout
-a specified perturbation region; these certificates also provide a lower bound
-on accuracy under attack across a dataset. We evaluate PixelDP on five datasets,
-including ImageNet with an Inception-v3 classifier. On ImageNet, one
-configuration achieves 59\% certified accuracy against L2 perturbations smaller
-than 0.09 while retaining 68.3\% conventional accuracy. The results show how
-DP can support certification at scale while making clear the tradeoff between
-noise, accuracy, and certified radius
+\section{Vulnerability Management and Remediation}
+Known vulnerabilities can remain in production while teams evaluate fixes and
+prepare upgrades. My industry work connects evidence about deployed software
+with decisions about which vulnerabilities to address first and how to
+remediate them.
 
-
-\section{Vulnerability Remediation}
-Research on vulnerability discovery matters most when teams can act on what is
-found. My industry work addresses the operational problem of deciding which
-known issues warrant attention first in a large production environment.
-
-\project{Code-Aware Agent}{caa,caa_patent}
+\project{Code-Aware Agent}{caa}
 At Lacework, on Peter O'Hearn's Code Security team, I worked with Patrice
 Godefroid on CAA. Package inventories and vulnerability databases can produce
 more findings than a team can remediate quickly, while saying little about
@@ -434,34 +476,32 @@ sends package-activity information to the security platform. Correlating this
 evidence with vulnerability findings lets teams focus remediation on packages
 active in their environments. The monitoring must be inexpensive enough to
 remain enabled throughout production execution. A publicly reported deployment
-study covering 2,428 machines found that 79\% of the vulnerable packages were
-inactive during the observation period. This result gives a concrete measure
-of how runtime evidence can reduce the immediate remediation workload; the
-activity classification continues to update as workloads change. The project
+study covering 2,428 machines found that 79\% of the distinct vulnerable packages were
+inactive during the observation period. This result shows how runtime evidence can help prioritize remediation.
+The activity classification continues to update as workloads change, allowing
+new activity to raise the priority of a previously inactive package. The project
 connects my research on program behavior to the engineering requirements of
 an always-running security product.
 
 
-\section{Other Research}
-XXX
+\project{Vulnerability remediation recommendations}{caa_patent}
+I co-invented a vulnerability remediation recommendation mechanism that maps
+known package vulnerabilities to candidate upgrades. The system organizes
+recommendations in a version graph, helping operators compare which
+vulnerabilities different upgrades repair. It can recommend a nearby version
+that resolves vulnerabilities above a chosen severity threshold, limiting the
+scope of the change an operator must evaluate. This patent-pending work
+complements CAA's prioritization evidence with guidance on concrete repair
+choices. My experience at Lacework and Crash Override informs my interest in
+connecting discovery and protection to the operational process of deploying
+and validating fixes.
 
-\project{FineIBT}{fineibt}
-Intel's Indirect Branch Tracking (IBT) restricts indirect calls and jumps to
-marked entry points, but does not distinguish which marked target is
-appropriate for a particular transfer. Supporting shared libraries makes this
-policy especially permissive, because exported functions must also be marked.
-With collaborators at Brown and Intel, I co-developed FineIBT to enforce
-finer-grained control-flow integrity (CFI) on top of this hardware mechanism.
-Compact instrumentation passes a policy identifier at an indirect call and
-checks it at the target, preventing transfers to functions outside the allowed
-class. The enforcement mechanism is independent of how the policy is derived,
-so different analyses and CFI granularities can use the same instrumentation.
-We implemented FineIBT in LLVM on Linux and evaluated both performance and
-compatibility with modern software features. Slowdowns were at most 1.94\%
-on SPEC CPU2017 and $1.92\%$ on the real-world applications tested, outperforming
-Clang-CFI. FineIBT demonstrates how modest software instrumentation can turn
-a coarse hardware primitive into a more precise, deployable defense.
-
+\Needspace{13\baselineskip}
+\section{Operating System Abstractions}
+My work on trustworthy systems also examines whether the interfaces provided
+by an operating system match the needs of the applications built on it.
+Measurement of these interfaces informs where testing and protection mechanisms
+should operate.
 
 \project{POSIX abstractions}{posix}
 POSIX was designed to make applications portable across UNIX-based operating
@@ -486,55 +526,57 @@ standardization.
 
 
 \section{Future Directions}
-Kernel protection is a fertile and challenging research area that I plan to
-continue working on, as kernel exploitation has currently turned into one of
+I am extending this agenda to systems built around AI agents, where learned
+components interact with stateful software, external tools, and operating
+system resources. Current projects in my group at Athens examine agent
+harnesses, model backdoors, and OS abstractions. I plan to connect these
+investigations through three directions.
 
-\
-\vspace{-0.75em}
+{\noindent~\circled{1}~\textbf{Operating System Abstractions for Agent Workloads.}}
+When mobile applications began relying on new platform services, my POSIX
+study measured how applications used existing operating system abstractions and
+where they depended on platform-specific interfaces. Agent workloads may
+signal a similar shift. A single task can combine accelerator-backed inference,
+large model weights and inference caches, and short-lived tool processes that
+access files, networks, and external services. I will trace representative
+agent applications across local and hosted inference to measure which POSIX
+interfaces they use, which operations go through runtimes or device drivers,
+and where those interfaces impose overhead or require broad permissions. I
+will use these measurements to assess where existing interfaces suffice and
+where new abstractions could improve performance or make least privilege
+easier to enforce. Candidates include resource accounting across inference and
+tool processes and revocable access to resources for the duration of a task.
 
-{\noindent~\circled{1}~\textbf{Kernel Security and Transient Execution Attacks.}}
-The second direction revisits the question raised by my POSIX study: which OS
-abstractions does a new class of applications actually need? I plan to measure
-agentic workloads as they create subprocesses, read and modify files, access
-networks, and invoke external tools. Comparing those traces with the privileges
-granted to each step can reveal where a missing abstraction forces developers
-to use broad permissions or ad hoc wrappers. The result should be a
-measurement-based account of agent behavior and concrete requirements for
-interfaces and policies that preserve useful work while containing a
-compromised or mistaken step. SysXCHG provides a starting point for asking
-whether privileges can follow the work being performed more precisely.
+\par\medskip
+{\noindent~\circled{2}~\textbf{Stateful Testing of Concurrent Agent Systems.}}
+Agent harnesses and multi-agent applications are stateful, concurrent systems.
+Agents can share task state, run tools in parallel, and retry operations whose
+outcomes are uncertain. A late tool response can overwrite a newer result,
+two agents can act on the same stale state, and a retry can duplicate an
+external action. RESTler showed how to infer dependencies and use feedback to
+reach service states that isolated requests miss. I will build on that work
+by combining stateful fuzzing with software model checking. I will model task
+state, tool calls, and their dependencies, then use bounded model checking to
+explore event orderings involving parallel calls, timeouts, and cancellations.
+I will use the resulting schedules to guide fuzzing of real harnesses and
+multi-agent applications, checking properties such as whether cancelled tasks
+stop producing side effects and whether concurrent updates preserve task
+state. The goal is to produce reproducible traces that identify both the
+violated property and the event ordering that triggered it.
 
-\
-\vspace{-0.75em}
-
-{\noindent~\circled{1}~\textbf{Kernel Security and Transient Execution Attacks.}}
-The second direction revisits the question raised by my POSIX study: which OS
-abstractions does a new class of applications actually need? I plan to measure
-agentic workloads as they create subprocesses, read and modify files, access
-networks, and invoke external tools. Comparing those traces with the privileges
-granted to each step can reveal where a missing abstraction forces developers
-to use broad permissions or ad hoc wrappers. The result should be a
-measurement-based account of agent behavior and concrete requirements for
-interfaces and policies that preserve useful work while containing a
-compromised or mistaken step. SysXCHG provides a starting point for asking
-whether privileges can follow the work being performed more precisely.
-
-\
-\vspace{-0.75em}
-
-{\noindent~\circled{3}~\textbf{Diversification and Debloating.}}
-Diversifying the internal structure of system components, coupled with the
-The third direction treats the agent harness itself as a stateful system.
-Building on RESTler's dependency inference and Pythia's feedback-guided
-mutations, I want to generate multi-step tool interactions that vary
-permissions, environment state, and external responses. Active checkers can
-test properties such as authorization, isolation between tasks, and recovery
-after a failed tool call, including failures that do not produce a crash. I
-would evaluate these methods on real harnesses, with each finding reduced to
-a reproducible trace and a clear violated property. Together, these three
-directions would let testing evidence guide targeted hardening and
-remediation. I would welcome the opportunity to pursue this agenda with
-Bloomberg and help build dependable software systems at scale.
+\par\medskip
+{\noindent~\circled{3}~\textbf{Runtime Containment and Remediation for Agents.}}
+An agent's tool access can outlast the step or task that justified it, leaving
+resources exposed when a tool or dependency is found to be vulnerable.
+Building on SysXCHG and Mystes, I will investigate how harnesses and operating
+systems can enforce task-scoped permissions and revoke them when work completes
+or is cancelled. My work on CAA showed how runtime package activity can inform
+remediation priorities. I will study whether records of which tasks invoke a
+tool, what resources the tool can access, and which dependencies it uses can
+guide temporary restrictions while fixes are prepared. I will use regression
+tests to determine whether those restrictions and subsequent upgrades preserve
+legitimate workflows, measuring the reduction in exposure, the overhead of
+enforcement, and the effect on task completion.
 
 \renewcommand{\refname}{References}
 \small{
