@@ -36,9 +36,11 @@
 \clubpenalty=10000
 
 
-% Project-name macros link to bibliography entries. Apply styling at each use.
+% Project and technique names link to bibliography entries. Apply styling at each use.
 \newcommand{\restler}{\hyperlink{cite.restler}{RESTler}\xspace}
+\newcommand{\activecheckers}{\hyperlink{cite.restler2}{active checkers}\xspace}
 \newcommand{\pythia}{\hyperlink{cite.pythia}{Pythia}\xspace}
+\newcommand{\learningbasedmutations}{\hyperlink{cite.pythia}{learning-based mutations}\xspace}
 \newcommand{\ivysyn}{\hyperlink{cite.ivysyn}{IvySyn}\xspace}
 \newcommand{\fuzzwarp}{\hyperlink{cite.fuzzwarp}{FuzzWarp}\xspace}
 \newcommand{\stratofuzz}{\hyperlink{cite.stratofuzz}{StratoFuzz}\xspace}
@@ -69,63 +71,84 @@
 
 {\fontsize{10pt}{12pt}\selectfont
 \noindent
-%My research focuses on building trustworthy software systems.
-Software underpins virtually every aspect of modern society, from the economy
+%% My research focuses on building trustworthy software systems.
+Software underpins every aspect of modern society, from the economy
 and politics to science and education. Today's software systems, however, are
 complex conglomerates of components that span multiple layers of
-abstraction---from operating systems to cloud services that run on top of them,
-to applications serving end-users that may depend on multiple such cloud
-services---and are often developed and maintained by different teams or
+abstraction
+%---from operating systems to cloud services that run on top of them,
+%to applications serving end-users that may depend on multiple such cloud
+%services---
+and are often developed and maintained by different teams or
 organizations. When these components are integrated, mismatches in design
 and implementation assumptions can lead to errors that cause failures or
-introduce vulnerabilities, putting the entire system at risk. Unfortunately, the recent
+introduce vulnerabilities, putting an entire system at risk. Unfortunately,
+the recent
 rapid adoption of agentic software development has further amplified this
-challenge by enabling teams to generate large amounts of code from
+challenge by enabling teams to generate vast amounts of code from
 natural-language specifications. It is therefore of paramount importance to
-\textbf{ensure that software systems remain trustworthy} in the face of benign
-failures and deliberate attacks. How can we systematically uncover latent
+\textbf{ensure that software systems remain trustworthy}
+% and operate in a correct, robust, secure, and reliable manner
+in the face of both benign
+failures and deliberate attacks.
+But how can we systematically uncover latent
 software errors that may cause unexpected failures or enable attacks? How can
 we defend against classes of attacks, including those exploiting unknown
 vulnerabilities? And how should we manage the risks of known vulnerabilities
 until patches are deployed?
 
 Over the past decade, my research has sought to address these questions through
-complementary efforts across automated software testing, software hardening,
-and vulnerability management. In \textbf{automated software testing}, I develop
-techniques that uncover software errors and provide actionable evidence for
-their repair, in systems ranging from production cloud services to widely used,
-open-source machine learning frameworks. In \textbf{software hardening}, I
+complementary efforts across \textbf{automated software testing},
+\textbf{software hardening}, and \textbf{vulnerability management}. Specifically,
+in
+automated software testing, I develop
+techniques that uncover software errors
+% and provide actionable evidence for their repair,
+in systems ranging from production cloud services to widely used,
+open-source machine learning frameworks~\cite{restler,restler2,pythia,dissertation,cynthia,fairtest,ivysyn,fuzzwarp,stratofuzz}.
+In software hardening, I
 develop systematic defenses against classes of attacks affecting a wide range
 of systems, from memory-corruption attacks on operating systems to adversarial
-attacks on machine learning systems. In \textbf{vulnerability management}, I
-develop solutions that combine runtime evidence collected through dynamic
-analysis with results from static analysis to help developers prioritize known
-vulnerabilities and select appropriate remedies while fixes are prepared and
-deployed.
+attacks affecting the robustness of machine learning systems~\cite{eclipse,sysxchg,fineibt,epf,pixeldp,mystes}.
+In vulnerability management, I
+develop industry solutions that combine runtime evidence
+% collected through dynamic analysis
+with results from static analysis in order to help developers prioritize known
+vulnerabilities and select appropriate remedies until fixes are
+deployed~\cite{caa,caa_patent}.
 
-My work on automated testing seeks to uncover failures that require
-understanding a system's interfaces, internal structure, and execution state.
-During my Ph.D. at Columbia and internships at Microsoft Research,
-I co-developed \textbf{\texttt{\restler}}~\cite{restler}, the first stateful REST API
-fuzzer, which infers request dependencies and uses response feedback to explore
-cloud service states. \texttt{\restler} has found hundreds of bugs in Microsoft
-production services. I extended this work with security-property
-checkers~\cite{restler2} and learning-based mutations in
-\textbf{\texttt{\pythia}}~\cite{pythia}. With my collaborators, I also developed
-\textbf{\texttt{\cynthia}}~\cite{cynthia}, which combines differential testing with
-constraint-based data generation to expose incorrect query translations in
-object-relational mapping systems, and \textbf{\texttt{\fairtest}}~\cite{fairtest},
-which detects unwarranted associations in data-driven applications. To test
-the software infrastructure underlying machine learning, I co-developed
-\textbf{\texttt{\ivysyn}}~\cite{ivysyn}, which turns native-code failures into Python
-programs demonstrating their reachability through high-level APIs, and
-\textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp}, which targets GPU kernels and detects
-device-specific memory errors. These systems uncovered vulnerabilities in
-TensorFlow and PyTorch, including 39 CVEs from \texttt{\ivysyn} and 99 previously unknown
-GPU memory-safety bugs from \texttt{\fuzzwarp}. My current work extends stateful testing
-to satellite communications through \textbf{\texttt{\stratofuzz}}~\cite{stratofuzz},
-using executable protocol models to generate cryptographically valid messages
-and identify violations of protocol specifications.
+My work on automated software testing seeks to develop model-based techniques
+that use a system’s inferred structure to generate stateful test sequences,
+combined with execution feedback to guide exploration of large search spaces.
+I first pursued this direction during my Ph.D.~\cite{dissertation} at Columbia
+University and my internships at
+Microsoft Research, when I introduced the idea of Stateful REST API Fuzzing
+and co-developed \textbf{\texttt{\restler}}~\cite{restler}: a system
+using stateful REST API fuzzing to test production cloud services through their
+APIs. Subsequently, I augmented \texttt{\restler} with
+\textbf{\activecheckers}~\cite{restler2} that detect security property
+violations beyond crashes,
+and with \textbf{\learningbasedmutations}~\cite{pythia} that expand the space
+of test inputs. Later, I extended my work on API correctness and co-developed
+\textbf{\texttt{\cynthia}}~\cite{cynthia}, which combines differential testing
+with constraint-based data generation to expose incorrect query translations
+in object-relational mapping systems.
+Beyond traditional correctness and security errors, I also co-introduced the
+idea that unwarranted associations between system outputs and user
+subpopulations constitute a new class of algorithmic discrimination bugs
+specific to machine learning systems, and co-developed
+\textbf{\texttt{\fairtest}}~\cite{fairtest} to detect them.
+To further test machine learning
+infrastructure, I introduced the idea of bottom-up fuzzing and co-developed
+\textbf{\texttt{\ivysyn}}~\cite{ivysyn}, a framework for uncovering
+memory-safety vulnerabilities in native C/C++ kernels of deep learning
+frameworks, and subsequently
+extended the approach to target GPU-specific memory errors through
+\textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp}.
+Lastly, my current work extends stateful testing
+to complete satellite communication protocol stacks through
+\textbf{\texttt{\stratofuzz}}~\cite{stratofuzz}: a blackbox differential fuzzing
+framework for stateful, multilayer protocol stacks.
 
 My work on hardening develops systematic protections that remain useful when
 testing leaves exploitable defects undiscovered. With collaborators at Brown,
@@ -171,27 +194,39 @@ advancing trustworthy software systems.
 
 {\noindent$\blacktriangleright$~\textbf{Impact and Technology Transfer.}}
 \textbf{\texttt{\restler}}~\cite{restler,restler2}, the first stateful REST API fuzzer,
-has been used by Microsoft teams since 2017 for security, reliability, and
-regression testing. It found hundreds of bugs in production O365, Azure, and
-Bing services, and Microsoft open-sourced it in 2020.
+has been used internally by multiple Microsoft teams since 2017 for security,
+reliability, functional correctness, and regression testing. It has found
+hundreds of bugs in production O365, Azure, and Bing cloud services. Microsoft
+open-sourced it in 2020, and its use has grown both inside and outside Microsoft.
 \textbf{\texttt{\fineibt}}~\cite{fineibt} was adopted by Intel, and a variant was
-upstreamed to the Linux kernel. At Lacework, I helped develop
+upstreamed to the Linux kernel in version 6.2.
+
+Together, \textbf{\texttt{\ivysyn}}~\cite{ivysyn} and
+\textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp} have so far uncovered 160 previously
+unknown bugs in TensorFlow and PyTorch, including vulnerabilities assigned
+39 CVEs. \texttt{\ivysyn} identified 61 vulnerabilities and prompted fixes by
+framework developers. \texttt{\fuzzwarp} found 99 GPU-specific memory-safety
+bugs, of which 62 had been acknowledged and 37 had been fixed or had approved
+fixes. We also demonstrated remote triggering of a \texttt{\fuzzwarp} finding
+through a single valid JPEG image submitted to an unmodified pretrained VGG-11
+model served by NVIDIA Triton Inference Server.
+
+\textbf{\texttt{\cynthia}}~\cite{cynthia} found 28 bugs in five object-relational
+mapping systems. Of these, 25 were confirmed, 20 were fixed, and three were
+marked as release blockers. Its artifact received the Distinguished Artifact
+Award at ICSE 2021. \textbf{\texttt{\stratofuzz}}~\cite{stratofuzz} uncovered
+29 previously unknown bugs across four versions of NASA's CryptoLib, including
+nine security-relevant bugs and one assigned CVE. All were disclosed to
+maintainers. These results illustrate why I pair automated discovery with
+reproducible reports and direct engagement with maintainers.
+
+\textbf{\texttt{\pixeldp}}~\cite{pixeldp} has received more than 1,500 citations
+and has helped establish randomized smoothing as a scalable approach to
+certified adversarial robustness. At Lacework, I helped develop
 \textbf{Code-Aware Agent (\texttt{\caa})}~\cite{caa}, which brings continuous package
 activity monitoring into production vulnerability prioritization. A reported
 study of 2,428 machines found that 79\% of distinct vulnerable packages were inactive
 during its observation period, showing the practical value of runtime context.
-
-The tools also prompted concrete fixes in widely used software.
-\textbf{\texttt{\ivysyn}}~\cite{ivysyn} identified 61 previously unknown
-vulnerabilities in TensorFlow and PyTorch, resulting in 39 CVEs and fixes
-by framework developers.
-\textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp} found 99 previously unknown GPU-specific
-memory-safety bugs in those frameworks. Of these, 62 had been acknowledged
-and 37 had been fixed or had approved fixes.
-\textbf{\texttt{\cynthia}}~\cite{cynthia} found 28 bugs in five object-relational
-mapping systems; 25 were confirmed, 20 were fixed, and three were marked as
-release blockers. These results illustrate why I pair automated discovery
-with reproducible reports and direct engagement with maintainers.
 \section{Automated Software Testing}
 My work on automated testing uses the state, dependencies, and execution
 context of a system to reach behavior that simpler tests miss. Specifications,
@@ -235,7 +270,7 @@ we extended \texttt{\restler} with four security rules covering access to delete
 resources, side effects of failed resource creation, parent-child resource
 isolation, and
 separation between user namespaces. Then, we implemented modular
-active checkers that generate additional requests specifically intended to
+\activecheckers that generate additional requests specifically intended to
 violate these rules.
 The checkers integrate with stateful exploration, which
 first brings the service into the state needed to test a property.
@@ -252,7 +287,7 @@ inherently use fixed fuzzing dictionaries of strings and numbers, which limit
 the set of malformed value combinations that can be explored. To address this,
 I co-developed \texttt{\pythia}, which uses a statistical model to learn common usage
 patterns of a target service's REST API from structurally valid seed inputs, and
-then generates learning-based mutations by injecting a small amount of noise
+then generates \learningbasedmutations by injecting a small amount of noise
 deviating from common usage patterns, while still maintaining syntactic validity.
 \texttt{\pythia}'s mutation strategy helps generate grammatically valid test cases, and
 coverage-guided feedback helps prioritize the test cases that are more likely
@@ -554,10 +589,10 @@ system resources. Current projects in my group at Athens examine agent
 harnesses, model backdoors, and OS abstractions. I plan to connect these
 investigations through three directions.
 
-{\noindent~\circled{1}~\textbf{Operating System Abstractions for Agent Workloads.}}
+{\noindent~\circled{1}~\textbf{Operating System Abstractions for Agentic Workloads.}}
 When mobile applications began relying on new platform services, my POSIX
 study measured how applications used existing operating system abstractions and
-where they depended on platform-specific interfaces. Agent workloads may
+where they depended on platform-specific interfaces. Agentic workloads may
 signal a similar shift. A single task can combine accelerator-backed inference,
 large model weights and inference caches, and short-lived tool processes that
 access files, networks, and external services. I will trace representative
@@ -587,18 +622,21 @@ state. The goal is to produce reproducible traces that identify both the
 violated property and the event ordering that triggered it.
 
 \par\medskip
-{\noindent~\circled{3}~\textbf{Runtime Containment and Remediation for Agents.}}
-An agent's tool access can outlast the step or task that justified it, leaving
-resources exposed when a tool or dependency is found to be vulnerable.
-Building on \texttt{\sysxchg} and \texttt{\mystes}, I will investigate how harnesses and operating
-systems can enforce task-scoped permissions and revoke them when work completes
-or is cancelled. My work on \texttt{\caa} showed how runtime package activity can inform
-remediation priorities. I will study whether records of which tasks invoke a
-tool, what resources the tool can access, and which dependencies it uses can
-guide temporary restrictions while fixes are prepared. I will use regression
-tests to determine whether those restrictions and subsequent upgrades preserve
-legitimate workflows, measuring the reduction in exposure, the overhead of
-enforcement, and the effect on task completion.
+{\noindent~\circled{3}~\textbf{Hardening of Agentic Systems.}}
+The ability to run inference on their own infrastructure and fine-tune models
+for specific tasks may lead more organizations to deploy open-weight models
+in the coming years.
+Agentic systems can incorporate third-party open-weight models whose behavior
+changes when an input activates a hidden backdoor. In a system that can invoke
+tools, a triggered response can lead to actions that affect files or external
+services. In \texttt{\pixeldp}, I helped develop certified robustness guarantees against
+bounded input perturbations and designed a small hardened component that could
+be placed in front of an existing model. I will investigate whether similar
+architectures can reduce the likelihood of activating unknown backdoors while
+preserving the information an agent needs to complete its task. I will also
+study which guarantees a harness can enforce on tool use even if the model's
+behavior changes. I will evaluate these protections by measuring backdoor
+activation, policy violations, and legitimate task completion.
 
 \renewcommand{\refname}{References}
 \small{
