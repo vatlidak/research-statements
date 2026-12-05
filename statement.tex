@@ -105,11 +105,11 @@ automated software testing, I develop
 techniques that uncover software errors
 % and provide actionable evidence for their repair,
 in systems ranging from production cloud services to widely used,
-open-source machine learning frameworks~\cite{restler,restler2,pythia,dissertation,cynthia,fairtest,ivysyn,fuzzwarp,stratofuzz}.
+open-source machine learning frameworks~\cite{dissertation,restler,restler2,pythia,cynthia,fairtest,ivysyn,fuzzwarp,stratofuzz}.
 In software hardening, I
 develop systematic defenses against classes of attacks affecting a wide range
 of systems, from memory-corruption attacks on operating systems to adversarial
-attacks affecting the robustness of machine learning systems~\cite{eclipse,sysxchg,fineibt,epf,pixeldp,mystes}.
+attacks affecting the robustness of machine learning systems~\cite{pixeldp,eclipse,sysxchg,fineibt,epf,mystes}.
 In vulnerability management, I
 develop industry solutions that combine runtime evidence
 % collected through dynamic analysis
@@ -147,31 +147,31 @@ extended the approach to target GPU-specific memory errors through
 \textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp}.
 Lastly, my current work extends stateful testing
 to complete satellite communication protocol stacks through
-\textbf{\texttt{\stratofuzz}}~\cite{stratofuzz}: a blackbox differential fuzzing
+\textbf{\texttt{\stratofuzz}}~\cite{stratofuzz}, a blackbox differential fuzzing
 framework for stateful, multilayer protocol stacks.
 
-My work on hardening develops systematic protections that remain useful when
-testing leaves exploitable defects undiscovered. With collaborators at Brown,
-I co-designed \textbf{\texttt{\eclipse}}~\cite{eclipse}, which uses compiler-inserted
-data dependencies to prevent speculative execution from abusing corrupted
-pointers. \texttt{\eclipse} protects applications and the Linux kernel against
-speculative memory-error abuse on x86-64 and ARM. I also co-developed
+My work on software hardening develops systematic protection mechanisms that
+limit how adversaries can manipulate a system’s behavior.
+% when testing leaves exploitable defects undiscovered.
+I first pursued this direction during my Ph.D. at Columbia University, where
+I co-developed \textbf{\texttt{\pixeldp}}~\cite{pixeldp}, a system
+using differential privacy to harden machine learning systems against
+adversarial inputs and provide provable robustness guarantees.
+Later, with collaborators from Brown University, I co-designed
+\textbf{\texttt{\eclipse}}~\cite{eclipse}, which uses compiler-inserted data
+dependencies to prevent speculative execution from abusing corrupted pointers.
+To further constrain the actions available to attackers, I co-developed
 \textbf{\texttt{\sysxchg}}~\cite{sysxchg}, which adapts system-call permissions across
 program executions to enforce least privilege, and
 \textbf{\texttt{\fineibt}}~\cite{fineibt}, which strengthens hardware-assisted
-control-flow integrity across shared libraries. \texttt{\fineibt} was adopted by Intel,
-and a variant entered the Linux kernel. In \textbf{\texttt{\epf}}~\cite{epf}, we
+control-flow integrity across shared libraries. Furthermore, in
+\textbf{\texttt{\epf}}~\cite{epf}, we
 identified how verified BPF programs could conceal kernel exploitation
-payloads and developed defenses protecting BPF code and execution. This
-approach to hardening also encompasses learned components whose predictions
-affect security and safety. I co-developed \textbf{\texttt{\pixeldp}}~\cite{pixeldp},
-connecting differential privacy with certified robustness against bounded
-adversarial input perturbations and scaling this protection to large neural
-networks. Within that project, I designed and implemented an architecture that
-places a small hardened model before an existing trained model. My current
-work on \textbf{\texttt{\mystes}}~\cite{mystes} combines binary rewriting and hardware
-protection keys to provide efficient, secure system-call interposition for
-unmodified Linux applications.
+payloads and developed defenses protecting BPF code and execution.
+Currently, with collaborators at TU Delft and the University of Athens, I am
+co-developing \textbf{\texttt{\mystes}}~\cite{mystes}, which combines binary
+rewriting and hardware protection keys to provide efficient, secure system-call
+interposition for unmodified Linux applications.
 
 My industry work at Lacework and Crash Override grounds the third effort in
 the practical challenge of managing known vulnerabilities in deployed software.
