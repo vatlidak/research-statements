@@ -123,7 +123,7 @@ combined with execution feedback to guide exploration of large search spaces.
 I first pursued this direction during my Ph.D.~\cite{dissertation} at Columbia
 University and my internships at
 Microsoft Research, when I introduced the idea of Stateful REST API Fuzzing
-and co-developed \textbf{\texttt{\restler}}~\cite{restler}: a system
+and co-developed \textbf{\texttt{\restler}}~\cite{restler}, a system
 using stateful REST API fuzzing to test production cloud services through their
 APIs. Subsequently, I augmented \texttt{\restler} with
 \textbf{\activecheckers}~\cite{restler2} that detect security property
@@ -173,21 +173,21 @@ co-developing \textbf{\texttt{\mystes}}~\cite{mystes}, which combines binary
 rewriting and hardware protection keys to provide efficient, secure system-call
 interposition for unmodified Linux applications.
 
-My industry work at Lacework and Crash Override grounds the third effort in
-the practical challenge of managing known vulnerabilities in deployed software.
-Discovery and disclosure begin a period in which affected systems can remain
-exposed while developers identify suitable fixes and operators deploy them.
-At Lacework, I helped develop the \textbf{Code-Aware Agent
-(\texttt{\caa})}~\cite{caa}, which uses runtime package activity to help prioritize
-vulnerability remediation. I also co-invented the \textbf{Vulnerability
-Remediation Recommendation System}~\cite{caa_patent}, which maps vulnerable
-packages to upgrade recommendations and organizes the alternatives in a
-version graph. This work addresses how to choose upgrades that repair
-vulnerabilities while limiting disruptive version changes. My goal is to
-connect discovery, protection, and remediation so execution evidence guides
-immediate risk reduction and lasting repairs. Next, I summarize the practical
-impact of my work, develop these research directions, and outline my plans for
-advancing trustworthy software systems.
+My work on vulnerability management combines runtime evidence with static
+analysis to guide vulnerability prioritization and remediation in deployed
+software. I have pursued this direction on Lacework's Code Security
+team~\cite{lacework_code_security} and at Crash Override~\cite{crashoverride}.
+At Lacework, I co-developed the \textbf{Code-Aware Agent
+(\texttt{\caa})}~\cite{caa}, which tracks runtime package activity to help
+prioritize vulnerabilities affecting packages active in production. To guide
+remediation decisions, I also co-invented the \textbf{Vulnerability Remediation
+Recommendation System}~\cite{caa_patent}, which organizes candidate package
+upgrades in a version graph to identify remedies that address known
+vulnerabilities while limiting disruptive version changes. At Crash
+Override~\cite{crashoverride}, I extended the use of execution evidence to CI/CD
+pipelines, and co-developed container-native monitoring techniques that record
+system-call-level activity in order to help establish code provenance and
+offer support for software supply-chain forensics.
 \par}
 \addvspace{\baselineskip}
 \Needspace{4\baselineskip}
