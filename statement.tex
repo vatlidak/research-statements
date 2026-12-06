@@ -193,11 +193,27 @@ offer support for software supply-chain forensics.
 \Needspace{4\baselineskip}
 
 {\noindent$\blacktriangleright$~\textbf{Impact and Technology Transfer.}}
-\textbf{\texttt{\restler}}~\cite{restler,restler2}, the first stateful REST API fuzzer,
-has been used internally by multiple Microsoft teams since 2017 for security,
-reliability, functional correctness, and regression testing. It has found
-hundreds of bugs in production O365, Azure, and Bing cloud services. Microsoft
-open-sourced it in 2020, and its use has grown both inside and outside Microsoft.
+Over the years, I have combined academic research published at leading
+systems, security, and software engineering venues with full-time industry
+roles at companies ranging from Microsoft to startups such as Lacework and
+Crash Override. These complementary experiences have given me firsthand
+insight into errors affecting complex production systems and enabled me to
+translate research ideas into industry solutions.
+
+Our seminal ICSE 2019 paper on \textbf{\texttt{\restler}}~\cite{restler}
+introduced the idea of stateful REST API fuzzing and established a new
+research direction in automated testing of cloud services through their REST
+APIs, paving the way for a growing body of research and sustained technology
+transfer into Microsoft's testing infrastructure. Multiple full-time software
+engineers have worked on \texttt{\restler} since my first internship at
+Microsoft Research in 2017. Since then, Microsoft teams have used
+\texttt{\restler}~\cite{restler,restler2} for security, reliability, functional
+correctness, and regression testing, finding hundreds of bugs in production
+O365, Azure, and Bing cloud services that underpin Microsoft's
+multibillion-dollar businesses~\cite{microsoft_ar2025}. Microsoft open-sourced
+\texttt{\restler} in 2020 and integrated it into the REST API Fuzz Testing
+(RAFT) platform, enabling developers to launch fuzzing jobs from CI/CD
+pipelines~\cite{restler_release,raft}.
 \textbf{\texttt{\fineibt}}~\cite{fineibt} was adopted by Intel, and a variant was
 upstreamed to the Linux kernel in version 6.2.
 
