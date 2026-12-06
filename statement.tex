@@ -38,9 +38,9 @@
 
 % Project and technique names link to bibliography entries. Apply styling at each use.
 \newcommand{\restler}{\hyperlink{cite.restler}{RESTler}\xspace}
-\newcommand{\activecheckers}{\hyperlink{cite.restler2}{active checkers}\xspace}
+\newcommand{\activecheckers}{\hyperlink{cite.restler2}{active~checkers}\xspace}
 \newcommand{\pythia}{\hyperlink{cite.pythia}{Pythia}\xspace}
-\newcommand{\learningbasedmutations}{\hyperlink{cite.pythia}{learning-based mutations}\xspace}
+\newcommand{\learningbasedmutations}{\hyperlink{cite.pythia}{learning-based~mutations}\xspace}
 \newcommand{\ivysyn}{\hyperlink{cite.ivysyn}{IvySyn}\xspace}
 \newcommand{\fuzzwarp}{\hyperlink{cite.fuzzwarp}{FuzzWarp}\xspace}
 \newcommand{\stratofuzz}{\hyperlink{cite.stratofuzz}{StratoFuzz}\xspace}
@@ -53,8 +53,9 @@
 \newcommand{\epf}{\hyperlink{cite.epf}{EPF}\xspace}
 \newcommand{\pixeldp}{\hyperlink{cite.pixeldp}{PixelDP}\xspace}
 \newcommand{\mystes}{\hyperlink{cite.mystes}{Mystes}\xspace}
+\newcommand{\codeawareagent}{\hyperlink{cite.caa}{code-aware~agent}\xspace}
 \newcommand{\caa}{\hyperlink{cite.caa}{CAA}\xspace}
-
+\newcommand{\caapatent}{\hyperlink{cite.caa_patent}{vulnerability~remediation~recommendation~system}\xspace}
 \begin{document}
 \fontsize{10.5pt}{12.4pt}\selectfont
 
@@ -117,29 +118,29 @@ with results from static analysis in order to help developers prioritize known
 vulnerabilities and select appropriate remedies until fixes are
 deployed~\cite{caa,caa_patent}.
 
-My work on automated software testing seeks to develop model-based techniques
+My work on automated software testing seeks to develop {\it model-based} techniques
 that use a system’s inferred structure to generate stateful test sequences,
 combined with execution feedback to guide exploration of large search spaces.
 I first pursued this direction during my Ph.D.~\cite{dissertation} at Columbia
 University and my internships at
-Microsoft Research, when I introduced the idea of Stateful REST API Fuzzing
+Microsoft Research, when I introduced the idea of {\it stateful REST API fuzzing}
 and co-developed \textbf{\texttt{\restler}}~\cite{restler}, a system
 using stateful REST API fuzzing to test production cloud services through their
 APIs. Subsequently, I augmented \texttt{\restler} with
-\textbf{\activecheckers}~\cite{restler2} that detect security property
+\textit{\textbf{\activecheckers}}~\cite{restler2} that detect security property
 violations beyond crashes,
-and with \textbf{\learningbasedmutations}~\cite{pythia} that expand the space
+and with \textit{\textbf{\learningbasedmutations}}~\cite{pythia} that expand the space
 of test inputs. Later, I extended my work on API correctness and co-developed
 \textbf{\texttt{\cynthia}}~\cite{cynthia}, which combines differential testing
 with constraint-based data generation to expose incorrect query translations
 in object-relational mapping systems.
 Beyond traditional correctness and security errors, I also co-introduced the
-idea that unwarranted associations between system outputs and user
+idea that {\it unwarranted associations} between system outputs and user
 subpopulations constitute a new class of algorithmic discrimination bugs
 specific to machine learning systems, and co-developed
 \textbf{\texttt{\fairtest}}~\cite{fairtest} to detect them.
 To further test machine learning
-infrastructure, I introduced the idea of bottom-up fuzzing and co-developed
+infrastructure, I introduced the idea of {\it bottom-up fuzzing} and co-developed
 \textbf{\texttt{\ivysyn}}~\cite{ivysyn}, a framework for uncovering
 memory-safety vulnerabilities in native C/C++ kernels of deep learning
 frameworks, and subsequently
@@ -156,13 +157,13 @@ limit how adversaries can manipulate a system’s behavior.
 I first pursued this direction during my Ph.D. at Columbia University, where
 I co-developed \textbf{\texttt{\pixeldp}}~\cite{pixeldp}, a system
 using differential privacy to harden machine learning systems against
-adversarial inputs and provide provable robustness guarantees.
+adversarial inputs and provide {\it provable robustness guarantees}.
 Later, with collaborators from Brown University, I co-designed
 \textbf{\texttt{\eclipse}}~\cite{eclipse}, which uses compiler-inserted data
 dependencies to prevent speculative execution from abusing corrupted pointers.
 To further constrain the actions available to attackers, I co-developed
 \textbf{\texttt{\sysxchg}}~\cite{sysxchg}, which adapts system-call permissions across
-program executions to enforce least privilege, and
+program executions to enforce {\it least privilege}, and
 \textbf{\texttt{\fineibt}}~\cite{fineibt}, which strengthens hardware-assisted
 control-flow integrity across shared libraries. Furthermore, in
 \textbf{\texttt{\epf}}~\cite{epf}, we
@@ -177,21 +178,22 @@ My work on vulnerability management combines runtime evidence with static
 analysis to guide vulnerability prioritization and remediation in deployed
 software. I have pursued this direction on Lacework's Code Security
 team~\cite{lacework_code_security} and at Crash Override~\cite{crashoverride}.
-At Lacework, I co-developed the \textbf{Code-Aware Agent
-(\texttt{\caa})}~\cite{caa}, which tracks runtime package activity to help
+At Lacework, I co-developed the
+\textit{\textbf{\codeawareagent}}~\textbf{(\texttt{\caa})}~\cite{caa}, which tracks runtime package activity to help
 prioritize vulnerabilities affecting packages active in production. To guide
-remediation decisions, I also co-invented the \textbf{Vulnerability Remediation
-Recommendation System}~\cite{caa_patent}, which organizes candidate package
+remediation decisions, I also co-invented Lacework's
+\textit{\textbf{\caapatent}}~\cite{caa_patent}, which organizes candidate package
 upgrades in a version graph to identify remedies that address known
 vulnerabilities while limiting disruptive version changes. At Crash
 Override~\cite{crashoverride}, I extended the use of execution evidence to CI/CD
 pipelines, and co-developed container-native monitoring techniques that record
 system-call-level activity in order to help establish code provenance and
 offer support for software supply-chain forensics.
-\par}
+\par
 \addvspace{\baselineskip}
 \Needspace{4\baselineskip}
 
+{\fontsize{10pt}{12pt}\selectfont
 {\noindent$\blacktriangleright$~\textbf{Impact and Technology Transfer.}}
 Over the years, I have combined academic research published at leading
 systems, security, and software engineering venues with full-time industry
@@ -200,49 +202,74 @@ Crash Override. These complementary experiences have given me firsthand
 insight into errors affecting complex production systems and enabled me to
 translate research ideas into industry solutions.
 
-Our seminal ICSE 2019 paper on \textbf{\texttt{\restler}}~\cite{restler}
+On the software testing front, my seminal ICSE 2019 paper on \texttt{\restler}
 introduced the idea of stateful REST API fuzzing and established a new
 research direction in automated testing of cloud services through their REST
 APIs, paving the way for a growing body of research and sustained technology
 transfer into Microsoft's testing infrastructure. Multiple full-time software
 engineers have worked on \texttt{\restler} since my first internship at
 Microsoft Research in 2017. Since then, Microsoft teams have used
-\texttt{\restler}~\cite{restler,restler2} for security, reliability, functional
+\texttt{\restler} for security, reliability, functional
 correctness, and regression testing, finding hundreds of bugs in production
 O365, Azure, and Bing cloud services that underpin Microsoft's
 multibillion-dollar businesses~\cite{microsoft_ar2025}. Microsoft open-sourced
 \texttt{\restler} in 2020 and integrated it into the REST API Fuzz Testing
 (RAFT) platform, enabling developers to launch fuzzing jobs from CI/CD
 pipelines~\cite{restler_release,raft}.
-\textbf{\texttt{\fineibt}}~\cite{fineibt} was adopted by Intel, and a variant was
-upstreamed to the Linux kernel in version 6.2.
+Furthermore, the bottom-up fuzzing approach first introduced in
+\texttt{\ivysyn} and later extended in
+\texttt{\fuzzwarp}, has so far helped uncover 160
+previously unknown bugs, including vulnerabilities assigned 39 CVEs, in
+TensorFlow and PyTorch---widely deployed frameworks underpinning machine
+learning applications used by billions of people. Both tools are open
+source~\cite{ivysyn_artifact,fuzzwarp_artifact}, and we responsibly disclosed
+their findings to the framework developers~\cite{ivysyn_bugs,fuzzwarp_bugs}.
+Additionally, \texttt{\cynthia} uncovered bugs, including release blockers, in
+object-relational mapping systems such as Django, SQLAlchemy, Peewee,
+Sequelize, and ActiveRecord, and its artifact received the Distinguished
+Artifact Award at ICSE 2021~\cite{cynthia_artifact}.
+Finally, \texttt{\stratofuzz} is the first black-box differential fuzzing
+framework for testing complete satellite communication protocol
+stacks with inter-layer
+temporal dependencies. Applied to four major versions of NASA's CryptoLib
+implementation of the Space Data Link Security protocol, it has so far
+uncovered multiple developer-confirmed errors, including a vulnerability
+assigned a CVE.
 
-Together, \textbf{\texttt{\ivysyn}}~\cite{ivysyn} and
-\textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp} have so far uncovered 160 previously
-unknown bugs in TensorFlow and PyTorch, including vulnerabilities assigned
-39 CVEs. \texttt{\ivysyn} identified 61 vulnerabilities and prompted fixes by
-framework developers. \texttt{\fuzzwarp} found 99 GPU-specific memory-safety
-bugs, of which 62 had been acknowledged and 37 had been fixed or had approved
-fixes. We also demonstrated remote triggering of a \texttt{\fuzzwarp} finding
-through a single valid JPEG image submitted to an unmodified pretrained VGG-11
-model served by NVIDIA Triton Inference Server.
+On the software hardening front, my work on \texttt{\pixeldp} was the first
+to establish a connection between differential privacy and certified
+adversarial robustness. This insight enabled certified defenses for machine
+learning systems to scale to large neural networks and datasets,
+substantially beyond the reach of earlier approaches based on constraint
+solving and optimization. Our seminal \texttt{\pixeldp} paper has received
+more than $1,500$ citations,
+% ~\cite{pixeldp},
+and has helped establish randomized smoothing as a
+scalable approach to certified robustness.
+In operating-system hardening, \texttt{\fineibt} was adopted by Intel, and a
+variant of it was upstreamed to the Linux kernel in version $6.2$, translating our
+research on fine-grained control-flow protection into a production operating
+system~\cite{fineibt_artifact}. Finally, \texttt{\epf} demonstrated how
+verified BPF programs could conceal kernel exploitation payloads that bypass
+isolation defenses, provided defenses against these
+attacks, and work was recognized as the runner-up for the
+Weirdest Machine of the Year award at IEEE LangSec
+2024~\cite{epf_artifact, langsec_awards2024}.
 
-\textbf{\texttt{\cynthia}}~\cite{cynthia} found 28 bugs in five object-relational
-mapping systems. Of these, 25 were confirmed, 20 were fixed, and three were
-marked as release blockers. Its artifact received the Distinguished Artifact
-Award at ICSE 2021. \textbf{\texttt{\stratofuzz}}~\cite{stratofuzz} uncovered
-29 previously unknown bugs across four versions of NASA's CryptoLib, including
-nine security-relevant bugs and one assigned CVE. All were disclosed to
-maintainers. These results illustrate why I pair automated discovery with
-reproducible reports and direct engagement with maintainers.
+On the vulnerability management front, at Lacework (acquired by Fortinet in
+August 2024) I co-developed the
+\texttt{\caa}, which was integrated into its Code Security offering
+in November 2023,
+%to help teams prioritize vulnerabilities in packages active in production
+and also co-invented the patent-pending \textit{\caapatent}
+%, which identifies package upgrades
+%that address known vulnerabilities while limiting disruptive version
+~\cite{lacework_code_security,caa_patent}.
+At Crash Override, I co-developed monitoring techniques that record system
+calls in CI/CD pipelines to help establish code provenance and support
+software supply-chain forensics~\cite{crashoverride}.
 
-\textbf{\texttt{\pixeldp}}~\cite{pixeldp} has received more than 1,500 citations
-and has helped establish randomized smoothing as a scalable approach to
-certified adversarial robustness. At Lacework, I helped develop
-\textbf{Code-Aware Agent (\texttt{\caa})}~\cite{caa}, which brings continuous package
-activity monitoring into production vulnerability prioritization. A reported
-study of 2,428 machines found that 79\% of distinct vulnerable packages were inactive
-during its observation period, showing the practical value of runtime context.
+\clearpage
 \section{Automated Software Testing}
 My work on automated testing uses the state, dependencies, and execution
 context of a system to reach behavior that simpler tests miss. Specifications,
