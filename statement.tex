@@ -100,8 +100,8 @@ until patches are deployed?
 
 Over the past decade, my research has sought to address these questions through
 complementary efforts across \textbf{automated software testing},
-\textbf{software hardening}, and \textbf{vulnerability management}. Specifically,
-in
+\textbf{software hardening}, and \textbf{vulnerability management}.
+Specifically, in
 automated software testing, I develop
 techniques that uncover software errors before they reach production
 % and provide actionable evidence for their repair,
@@ -117,19 +117,23 @@ develop industry solutions that combine runtime evidence
 with results from static analysis in order to help developers prioritize
 which known vulnerabilities must be fixed first~\cite{caa,caa_patent}.
 
-My work on automated software testing seeks to develop {\it model-based} techniques
+My work on automated software testing seeks to develop {\it model-based}
+techniques
 that use a system’s inferred structure to generate stateful test sequences,
 combined with execution feedback to guide exploration of large search spaces.
 I first pursued this direction during my Ph.D.~\cite{dissertation} at Columbia
 University and my internships at
-Microsoft Research, when I introduced the idea of {\it stateful REST API fuzzing}
+Microsoft Research, when I introduced the idea of
+{\it stateful REST API fuzzing}
 and co-developed \textbf{\texttt{\restler}}~\cite{restler}, a system
 using stateful REST API fuzzing to test production cloud services through their
 APIs. Subsequently, I augmented \texttt{\restler} with
 \textit{\textbf{\activecheckers}}~\cite{restler2} that detect security property
 violations beyond crashes,
-and with \textit{\textbf{\learningbasedmutations}}~\cite{pythia} that expand the space
-of test inputs. Later, I extended my work on API correctness and co-developed
+and with \textit{\textbf{\learningbasedmutations}}~\cite{pythia} that expand
+the space
+of test inputs. Later, I extended my work on software testing
+and co-developed
 \textbf{\texttt{\cynthia}}~\cite{cynthia}, which combines differential testing
 with constraint-based data generation to expose incorrect query translations
 in object-relational mapping systems.
@@ -139,7 +143,8 @@ subpopulations constitute a new class of algorithmic discrimination bugs
 specific to machine learning systems, and co-developed
 \textbf{\texttt{\fairtest}}~\cite{fairtest} to detect them.
 To further test machine learning
-infrastructure, I introduced the idea of {\it bottom-up fuzzing} and co-developed
+infrastructure, I introduced the idea of {\it bottom-up fuzzing}
+and co-developed
 \textbf{\texttt{\ivysyn}}~\cite{ivysyn}, a framework for uncovering
 memory-safety vulnerabilities in native C/C++ kernels of deep learning
 frameworks, and subsequently
@@ -147,8 +152,8 @@ extended the approach to target GPU-specific memory errors through
 \textbf{\texttt{\fuzzwarp}}~\cite{fuzzwarp}.
 Lastly, my current work extends stateful testing
 to complete satellite communication protocol stacks through
-\textbf{\texttt{\stratofuzz}}~\cite{stratofuzz}, a black-box differential fuzzing
-framework for stateful, multilayer protocol stacks.
+\textbf{\texttt{\stratofuzz}}~\cite{stratofuzz}, a black-box differential
+fuzzing framework for stateful, multilayer protocol stacks.
 
 My work on software hardening develops systematic protection mechanisms that
 limit how adversaries can manipulate a system's behavior.
@@ -163,7 +168,8 @@ I co-designed
 \textbf{\texttt{\eclipse}}~\cite{eclipse}, which uses compiler-inserted data
 dependencies to prevent speculative execution from abusing corrupted pointers.
 To further constrain the actions available to attackers, I co-developed
-\textbf{\texttt{\sysxchg}}~\cite{sysxchg}, which adapts system-call permissions across
+\textbf{\texttt{\sysxchg}}~\cite{sysxchg}, which adapts system-call permissions
+across
 program executions to enforce {\it least privilege}, and
 \textbf{\texttt{\fineibt}}~\cite{fineibt}, which strengthens hardware-assisted
 control-flow integrity across shared libraries. Furthermore, in
@@ -182,11 +188,12 @@ analysis to guide vulnerability prioritization and remediation in deployed
 software. I have pursued this direction on Lacework's Code Security
 team~\cite{lacework_code_security} and at Crash Override~\cite{crashoverride}.
 At Lacework, I co-developed the
-\textit{\textbf{\codeawareagent}}~\textbf{(\texttt{\caa})}~\cite{caa}, which tracks runtime package activity to help
+\textit{\textbf{\codeawareagent}}~\textbf{(\texttt{\caa})}~\cite{caa},
+which tracks runtime package activity to help
 prioritize vulnerabilities affecting packages active in production. To guide
 remediation decisions, I also co-invented Lacework's
-\textit{\textbf{\caapatent}}~\cite{caa_patent}, which organizes candidate package
-upgrades in a version graph to identify remedies that address known
+\textit{\textbf{\caapatent}}~\cite{caa_patent}, which organizes candidate
+package upgrades in a version graph to identify remedies that address known
 vulnerabilities while limiting disruptive version changes. At Crash
 Override~\cite{crashoverride}, I extended the use of execution evidence to CI/CD
 pipelines, and co-developed container-native monitoring techniques that record
@@ -273,22 +280,64 @@ and also co-invented the patent-pending \textit{\caapatent}
 %, which identifies package upgrades
 %that address known vulnerabilities while limiting disruptive version
 ~\cite{lacework_code_security,caa_patent}.
-Finally, at Crash Override, I co-developed monitoring techniques that record system
+Finally, at Crash Override, I co-developed monitoring techniques that record
+system
 calls in CI/CD pipelines to help establish code provenance and support
 software supply-chain forensics~\cite{crashoverride}.
 
 \clearpage
 \section{Automated Software Testing}
-My work on automated testing uses the state, dependencies, and execution
-context of a system to reach behavior that simpler tests miss. Specifications,
-feedback, and executable models guide valid sequences through cloud APIs and
-satellite protocols. Control of execution paths brings tests to native and GPU
-kernels. Abstract queries, targeted data, and statistical models reveal silent
-correctness and fairness failures. Across these settings, I use system
-structure to make exploration tractable and produce reproducible evidence
-that developers can act on.
+My work on automated software testing seeks to develop model-based techniques
+that use a target system's inferred structure to generate stateful test
+sequences of interdependent messages, driving the system into deep states and
+exposing subtle bugs that simpler interactions may miss. However, because the
+systematic exploration of such sequences faces a combinatorial explosion in the
+number of possible message orderings and input values, I use execution feedback
+to prune the resulting search spaces, and guide test generation toward
+sequences that are more likely to expose bugs.
+
+I primarily focus on developing black-box testing techniques that require no
+target
+instrumentation and are, thus, readily applicable to production systems written
+in multiple languages. Indeed, white-box testing solutions that incorporate
+precise program analysis techniques (such as symbolic execution or abstract
+interpretation) can, in theory, generate targeted test cases that satisfy
+complex conditions needed to uncover subtle bugs, but at what cost?
+Applying such techniques to production systems requires substantial engineering
+effort, and my position is that trading completeness of test case generation
+in favor of the ability to quicker give developers sound findings (i.e.,
+accompanied by concrete, failing test cases) ultimately helps
+fix more software errors before they reach production.
+
+Overall, I view any unintended system behavior as a potential error that
+may undermine the system's trustworthiness, and must be tested against.
+I have served this view over the past decade across a wide range of systems and
+software error classes: from traditional correctness, security, and
+reliability issues in production cloud
+services~\cite{dissertation,restler,restler2,pythia},
+object-relational mapping systems~\cite{cynthia},
+satellite communication protocol stacks~\cite{stratofuzz},
+and the implementation of machine learnign frameworks~\cite{ivysyn,fuzzwarp}
+to new classes of bugs such as unwarranted associations and
+adversarial perturbations in machine learning
+systems~\cite{fairtest,pixeldp}.
 
 \project{\texttt{\restler}}{restler}
+I first pursued this direction during my Ph.D.~\cite{dissertation} at Columbia
+University and my internships at
+Microsoft Research, when I introduced the idea of {\it stateful REST API fuzzing}
+and co-developed \textbf{\texttt{\restler}}~\cite{restler}, a system
+using stateful REST API fuzzing to test production cloud services through their
+APIs. Subsequently, I augmented \texttt{\restler} with
+\textit{\textbf{\activecheckers}}~\cite{restler2} that detect security property
+violations beyond crashes,
+and with \textit{\textbf{\learningbasedmutations}}~\cite{pythia} that expand the space
+of test inputs.
+On the software testing front, my seminal ICSE 2019 paper on \texttt{\restler}
+introduced the idea of stateful REST API fuzzing and established a new
+research direction in automated testing of cloud services through their REST
+APIs, paving the way for a growing body of research and sustained technology
+transfer into Microsoft's testing infrastructure. Multiple full-time software
 During my Ph.D., along with collaborators at Microsoft Research, we introduced
 stateful REST API fuzzing and built \texttt{\restler},
 the first stateful REST API fuzzer.
