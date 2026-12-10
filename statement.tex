@@ -454,33 +454,12 @@ significantly outperformed past approaches, both in terms of efficiency and
 effectiveness, in finding vulnerabilities in popular DL frameworks. We used
 \texttt{\ivysyn} to test TensorFlow and PyTorch, and helped the TensorFlow and PyTorch
 framework developers identify 61 previously-unknown security
-vulnerabilities (including $39$ CVEs assigned), implicitly and explicitly
+vulnerabilities (including vulnerabilities with $39$ CVEs assigned),
+implicitly and explicitly
 affecting millions, if not billions, of users worldwide.
 
-\project{\texttt{\fuzzwarp}}{fuzzwarp}
-Subsequently, along with collaborators from Brown University as well as from
-Georgia Institute of Technology, I worked on \texttt{\fuzzwarp}, which
-extended \texttt{\ivysyn}'s bottom-up testing approach to target
-GPU kernels.
-%, while directly controlling the host-to-GPU execution path.
-\texttt{\fuzzwarp} first verifies that each test input reaches the intended
-target kernel, addressing a limitation exposed in our evaluation of earlier
-fuzzers: in our baseline campaigns, 29--44\% of test inputs generated from
-existing fuzzers did not reach the target GPU kernels. To address this,
-\texttt{\fuzzwarp} allocates each mutated
-tensor through the framework's allocator on the device the kernel expects,
-then synchronizes the GPU after every mutation, and uses NVIDIA's Compute
-Sanitizer to attribute asynchronous memory faults to their triggering inputs.
-\texttt{\fuzzwarp} employs mutations that target dimension-product overflows,
-boundary values, and
-zero-dimension tensors. Akin to \texttt{\ivysyn}, it also lifts low-level
-failures into reproducible Python API ``Proof of Vulnerability'' snippets
-(PoVs). Across extensive fuzzing campaigns on both TensorFlow and PyTorch,
-\texttt{\fuzzwarp} consistently outperformed existing deep-learning fuzzers
-and uncovered $99$ previously-unknown GPU-specific memory-safety bugs.
-
 \project{\texttt{\cynthia}}{cynthia}
-Finally, during my postdoctoral research I also collaborated with researchers
+During my postdoctoral research I also collaborated with researchers
 from the Department of Management Science and Technology of the Athens
 University of Economics and Business, and worked on testing the correctness of
 object-relational mapping systems (ORMs). To this end, I co-designed and
@@ -496,24 +475,53 @@ dissimilar interfaces and improves bug detection over simpler data-generation
 strategies. Across five popular ORMs and four database engines, \cynthia
 uncovered multiple previously-unknown bugs, including three release blockers.
 
-% %XXX
-% \project{\texttt{\stratofuzz}}{stratofuzz}
-% Currently, Space missions depend on communication stacks that preserve the confidentiality,
-% integrity, and availability of their data links. Testing these stacks is
-% difficult because protected message fields depend on cryptographic state and
-% message validity depends on earlier exchanges across protocol layers. With my
-% collaborators, I co-developed \texttt{\stratofuzz}, a framework for black-box differential
-% testing of complete, stateful satellite communication stacks. A single
-% executable model serves as a message generator, a correctness oracle, and a
-% proxy for the recipient's state. It generates cryptographically valid messages,
-% checks responses against protocol specifications, and guides exploration toward
-% new abstract states. We instantiated \texttt{\stratofuzz} for a complete CCSDS stack
-% protected by Space Data Link Security, covering ground and space segments.
-% Across four versions of NASA's CryptoLib, it uncovered 29 previously unknown
-% bugs, including nine security-relevant bugs and one assigned CVE. Most required
-% complex multi-message sequences to trigger. \texttt{\stratofuzz} achieved higher line
-% coverage than AFLNet and StateAFL, including when those baselines received
-% \texttt{\stratofuzz}-generated seeds. This work is currently under submission.
+\project{\texttt{\fuzzwarp}}{fuzzwarp}
+During the first year of my tenure in the Department of Informatics and
+Telecommunications, at
+the University of Athens, I worked on extending IvySyn's bottom-up
+testing approach to GPU kernels. Along with collaborators from Brown University
+and the Georgia Institute of Technology, I co-developed
+\texttt{\fuzzwarp}, which
+extended \texttt{\ivysyn}'s bottom-up testing approach to target
+GPU kernels, while directly controlling the host-to-GPU execution path.
+\texttt{\fuzzwarp} first verifies that each test input reaches the intended
+target kernel, addressing a limitation exposed in our detailed empirical
+evaluation of earlier fuzzers: in our baseline campaigns, 29--44\% of test
+inputs generated from
+existing fuzzers did not reach the target GPU kernels. To address this,
+\texttt{\fuzzwarp} allocates each mutated
+tensor through the framework's allocator on the device the kernel expects,
+then synchronizes the GPU after every mutation, and uses NVIDIA's Compute
+Sanitizer to attribute asynchronous memory faults to their triggering inputs.
+\texttt{\fuzzwarp} employs mutations that target dimension-product overflows,
+boundary values, and
+zero-dimension tensors. Akin to \texttt{\ivysyn}, it also lifts low-level
+failures into reproducible Python API ``Proof of Vulnerability'' snippets
+(PoVs). Across extensive fuzzing campaigns on both TensorFlow and PyTorch,
+\texttt{\fuzzwarp} consistently outperformed existing deep-learning fuzzers
+and uncovered $99$ previously-unknown GPU-specific memory-safety bugs.
+
+\project{\texttt{\stratofuzz}}{stratofuzz}
+Currently, during the second year of my, XXX
+Space missions depend on communication stacks that preserve the confidentiality,
+integrity, and availability of their data links. Testing these stacks is
+difficult because protected message fields depend on cryptographic state and
+message validity depends on earlier exchanges across protocol layers. With my
+collaborators, I co-developed \texttt{\stratofuzz}, a framework for black-box differential
+testing of complete, stateful satellite communication stacks. A single
+executable model serves as a message generator, a correctness oracle, and a
+proxy for the recipient's state. It generates cryptographically valid messages,
+checks responses against protocol specifications, and guides exploration toward
+new abstract states. We instantiated \texttt{\stratofuzz} for a complete CCSDS stack
+protected by Space Data Link Security, covering ground and space segments.
+Across four versions of NASA's CryptoLib, it uncovered 29 previously unknown
+bugs, including nine security-relevant bugs and one assigned CVE. Most required
+complex multi-message sequences to trigger. \texttt{\stratofuzz} achieved higher line
+coverage than AFLNet and StateAFL, including when those baselines received
+\texttt{\stratofuzz}-generated seeds. This work is currently under submission.
+
+%%%% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 % \section{Systematic Software Hardening}
 % Testing exposes defects that developers can repair, while hardening constrains
