@@ -197,7 +197,8 @@ remediation decisions, I also co-invented Lacework's
 \textit{\textbf{\caapatent}}~\cite{caa_patent}, which organizes candidate
 package upgrades in a version graph to identify remedies that address known
 vulnerabilities while limiting disruptive version changes. At Crash
-Override~\cite{crashoverride}, I extended the use of execution evidence to CI/CD
+Override~\cite{crashoverride}, I extended the use of execution evidence to
+CI/CD
 pipelines, and co-developed container-native monitoring techniques that record
 system-call-level activity in order to help establish code provenance and
 offer support for software supply-chain forensics.
@@ -250,7 +251,8 @@ framework for testing complete satellite communication protocol
 stacks with inter-layer
 temporal dependencies. Applied to four major versions of NASA's CryptoLib
 implementation of the Space Data Link Security protocol, it has so far
-uncovered multiple developer-confirmed errors, including vulnerabilities assigned CVEs.
+uncovered multiple developer-confirmed errors,
+including vulnerabilities assigned CVEs.
 % a vulnerability assigned a CVE.
 
 On the software hardening front, my work on \texttt{\pixeldp} was the first
@@ -311,6 +313,7 @@ in favor of the ability to give developers sound findings more quickly (i.e.,
 accompanied by concrete, failing test cases) ultimately helps
 fix more software errors before they reach production.
 
+% XXX: Bold?
 Overall, I view any unintended system behavior as a potential error that
 may undermine the system's trustworthiness, and must be tested for.
 I have served this view over the past decade across a wide range of systems and
@@ -356,7 +359,8 @@ Our seminal \restlerpaper
 established stateful REST API fuzzing as the de-facto way to automatically test
 cloud services through their APIs and paved the way for a growing body of
 research as well as for a  sustained
-technology transfer into Microsoft’s testing infrastructure. In fact, since 2017,
+technology transfer into Microsoft’s testing infrastructure. In fact,
+since 2017,
 multiple full-time software engineers have worked on RESTler, which Microsoft
 eventually open-sourced in 2020. \texttt{\restler} has been used internally by
 multiple Microsoft teams for security, reliability, functional correctness,
@@ -443,16 +447,19 @@ memory-safety vulnerabilities in native C/C++ kernels of deep learning
 frameworks.
 \texttt{\ivysyn} leverages the statically-typed nature of native
 APIs in order to automatically perform type-aware mutation-based fuzzing
-on low-level kernel code. Then, given a set of offending inputs that trigger memory
+on low-level kernel code. Then, given a set of offending inputs
+that trigger memory
 safety (and runtime) errors in low-level, native (C/C++) code, \texttt{\ivysyn}
 automatically synthesizes code snippets in high-level languages (e.g., in
 Python), which propagate error-triggering input via high(er)-level APIs.
 Such code snippets essentially act as ``Proof of Vulnerability'' (PoVs),
 as they demonstrate the existence of bugs in native code that an attacker
-can target through various high-level APIs. Our evaluation showed that \texttt{\ivysyn}
+can target through various high-level APIs.
+Our evaluation showed that \texttt{\ivysyn}
 significantly outperformed past approaches, both in terms of efficiency and
 effectiveness, in finding vulnerabilities in popular DL frameworks. We used
-\texttt{\ivysyn} to test TensorFlow and PyTorch, and helped the TensorFlow and PyTorch
+\texttt{\ivysyn} to test TensorFlow and PyTorch,
+and helped the TensorFlow and PyTorch
 framework developers identify 61 previously-unknown security
 vulnerabilities (including vulnerabilities with $39$ CVEs assigned),
 implicitly and explicitly
@@ -502,34 +509,87 @@ failures into reproducible Python API ``Proof of Vulnerability'' snippets
 and uncovered $99$ previously-unknown GPU-specific memory-safety bugs.
 
 \project{\texttt{\stratofuzz}}{stratofuzz}
-Currently, during the second year of my, XXX
-Space missions depend on communication stacks that preserve the confidentiality,
-integrity, and availability of their data links. Testing these stacks is
-difficult because protected message fields depend on cryptographic state and
-message validity depends on earlier exchanges across protocol layers. With my
-collaborators, I co-developed \texttt{\stratofuzz}, a framework for black-box differential
-testing of complete, stateful satellite communication stacks. A single
-executable model serves as a message generator, a correctness oracle, and a
-proxy for the recipient's state. It generates cryptographically valid messages,
-checks responses against protocol specifications, and guides exploration toward
-new abstract states. We instantiated \texttt{\stratofuzz} for a complete CCSDS stack
+Currently, during the second year of my tenure in the Department of Informatics
+and Telecommunications, I am extending my decade-long work on stateful,
+model-based testing
+to test satellite communication protocol stacks. Along with
+collaborators from TU Delft,  I co-developed \texttt{\stratofuzz}, a framework
+for black-box differential testing of complete, stateful satellite
+communication stacks. Such stacks are challenging to test because they exhibit
+inter-layer temporal dependencies, and a message processed at an inner layer
+can affect how an outer layer parses later messages in the same sequence.
+Therefore, exploring each layer in isolation may generate messages that the
+recipient rejects early. To address this,
+\texttt{\stratofuzz} compiles protocol templates into a single executable model
+that serves as a message generator, a correctness oracle, and a proxy for the
+recipient's state. It uses this model to generate well-formed message 
+sequences that satisfy inter-layer temporal dependencies and traverse
+every layer of the stack, flag discrepancies between expected and observed
+behavior, and guide state-space exploration.
+We instantiated \texttt{\stratofuzz} for a complete CCSDS stack
 protected by Space Data Link Security, covering ground and space segments.
-Across four versions of NASA's CryptoLib, it uncovered 29 previously unknown
-bugs, including nine security-relevant bugs and one assigned CVE. Most required
-complex multi-message sequences to trigger. \texttt{\stratofuzz} achieved higher line
-coverage than AFLNet and StateAFL, including when those baselines received
-\texttt{\stratofuzz}-generated seeds. This work is currently under submission.
+Without seeds or coverage feedback, \texttt{\stratofuzz}
+consistently achieved significantly higher coverage on NASA’s CryptoLib than
+AFLNet and StateAFL. 
+Across four major CryptoLib versions, \texttt{\stratofuzz}
+uncovered $29$ previously-unknown bugs,
+most of which required complex, multi-message sequences to trigger. Of those
+29 bugs, 23 have been confirmed, and one has received a CVE identifier.
 
-%%%% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
 
+\section{Systematic Software Hardening}
+My work on software hardening complements my work on automated software testing.
+As explained earlier, I view any unintended system behavior as a potential error
+that can undermine the system's trustworthiness. Although testing can uncover
+such errors and give developers the evidence needed to fix them, it is
+inevitable that some defects will ultimately reach production.
+There, software hardening
+provides an additional line of defense by limiting what attackers can
+accomplish on a deployed system, even when they exploit vulnerabilities that
+remain unknown to the system owners.
 
-% \section{Systematic Software Hardening}
-% Testing exposes defects that developers can repair, while hardening constrains
-% what an attacker can accomplish through defects that remain. My work develops
-% protections against classes of attacks using compiler instrumentation and
-% existing operating system and processor mechanisms. This effort spans native
-% software and machine learning models, where adversarial inputs can undermine
-% security even when the implementation executes as intended.
+In native software, I use existing operating system mechanisms, compiler
+instrumentation, and hardware features to enforce restrictions that hold across
+classes of attacks. Specifically, at the boundary between user space and the
+kernel, I use system-call filtering to
+enforce the {\it principle of least
+privilege} in running processes~\cite{sysxchg}, and system-call interposition
+to mediate requests from unmodified Linux applications securely~\cite{mystes}.
+While, within the kernel, I showed how
+verified BPF programs could conceal kernel exploitation payloads and
+developed defenses to protect BPF code and its execution~\cite{epf}.
+Furthermore, I use compiler instrumentation to constrain how pointers are used
+during
+speculative execution and indirect calls~\cite{eclipse} and combine hardware
+indirect branch tracking
+with compiler-inserted type checks to restrict indirect calls across shared
+libraries to targets with the expected function type~\cite{fineibt}.
+In machine learning systems, where an adversary can alter a model's prediction
+through small changes to an input that are imperceptible to a human observer,
+I use statistical methods with provable
+guarantees, such as differential privacy, to build defenses with certified
+robustness guarantees against adversarial attacks~\cite{pixeldp}.
+
+% \project{\texttt{\pixeldp}}{pixeldp}
+% Machine learning models increasingly make decisions in applications such as
+% autonomous driving, malware classification, and face recognition. Their
+% susceptibility to adversarial inputs calls for systematic protection alongside
+% hardening of the software that executes them. With collaborators at Columbia,
+% I co-developed \texttt{\pixeldp}, which connects robustness to adversarial examples with
+% differential privacy (DP). \texttt{\pixeldp} adds calibrated noise to a part of the model
+% with bounded sensitivity, limiting how much the distribution of prediction
+% scores can change under a bounded input perturbation. DP's post-processing
+% property preserves the bound through subsequent computation. At inference
+% time, repeated randomized evaluations and confidence bounds support certificates
+% for individual predictions, establishing robustness to any attack within a
+% specified perturbation radius. We evaluated \texttt{\pixeldp} on five datasets, including
+% ImageNet with Inception-v3, demonstrating that certification can scale to large
+% networks. I also conceived, designed, and implemented a deployment architecture
+% that places a small hardened model before an existing trained classifier. This
+% work extends systems hardening to the behavior of learned components while
+% making the tradeoffs among accuracy, noise, and certified radius explicit.
+% 
 % 
 % \project{\texttt{\sysxchg}}{sysxchg}
 % Linux programs inherit access to a broad system-call interface, giving 
@@ -619,26 +679,6 @@ coverage than AFLNet and StateAFL, including when those baselines received
 % We then developed defenses that separate BPF instructions from kernel data and
 % protect BPF control flow, addressing the ways these attacks bypass existing
 % kernel isolation mechanisms.
-% 
-% 
-% \project{\texttt{\pixeldp}}{pixeldp}
-% Machine learning models increasingly make decisions in applications such as
-% autonomous driving, malware classification, and face recognition. Their
-% susceptibility to adversarial inputs calls for systematic protection alongside
-% hardening of the software that executes them. With collaborators at Columbia,
-% I co-developed \texttt{\pixeldp}, which connects robustness to adversarial examples with
-% differential privacy (DP). \texttt{\pixeldp} adds calibrated noise to a part of the model
-% with bounded sensitivity, limiting how much the distribution of prediction
-% scores can change under a bounded input perturbation. DP's post-processing
-% property preserves the bound through subsequent computation. At inference
-% time, repeated randomized evaluations and confidence bounds support certificates
-% for individual predictions, establishing robustness to any attack within a
-% specified perturbation radius. We evaluated \texttt{\pixeldp} on five datasets, including
-% ImageNet with Inception-v3, demonstrating that certification can scale to large
-% networks. I also conceived, designed, and implemented a deployment architecture
-% that places a small hardened model before an existing trained classifier. This
-% work extends systems hardening to the behavior of learned components while
-% making the tradeoffs among accuracy, noise, and certified radius explicit.
 % 
 % \project{\texttt{\mystes}}{mystes}
 % System-call interposition supports security enforcement and compatibility, but
