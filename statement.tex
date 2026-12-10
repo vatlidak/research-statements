@@ -603,8 +603,9 @@ confidence bounds on those estimates. When the bounds establish a sufficient
 margin between the leading class and every alternative, \texttt{\pixeldp}
 certifies, at the chosen confidence level, that the prediction is robust to all
 input perturbations within the specified radius.
-We evaluated \texttt{\pixeldp} on five datasets,
-including ImageNet with Inception-v3, demonstrating that certification can
+We evaluated \texttt{\pixeldp} on production datasets,
+% including ImageNet with Inception-v3,
+demonstrating that certification can
 scale to large networks. As part of this work, I conceived, designed, and
 implemented a firewall-like security architecture that uses \texttt{\pixeldp}
 to prepend a small, hardened model to an existing, already trained one,
@@ -612,113 +613,130 @@ strengthening its robustness. Such an architecture is common for hardening
 traditional software systems, but unique in machine learning systems.
 
 \project{\texttt{\sysxchg}}{sysxchg}
-Linux programs inherit access to a broad system-call interface, giving 
-compromised code a rich set of capabilities for further exploitation. 
-Although seccomp-BPF enables programs to restrict their system-call interface, 
-its inheritance model makes it challenging to enforce the principle of least
-privilege (PoLP) across program executions.
-My collaborators and I designed \texttt{\sysxchg}, a system-call filtering mechanism that
-enables programs to execute in accordance with the PoLP. At the core of \texttt{\sysxchg}
-is a new primitive, the \emph{exec filter}, which is embedded in the binary it
-applies to and automatically installed upon execve[at].
-Exec filters enable a new
-filtering model, the \emph{exchange model}, which, in contrast to seccomp-BPF's
-inheritance model, allows a program to replace a previously installed exec
-filter with its own. To prevent
-adversaries from tampering with exec filters and escalating their privileges,
-\texttt{\sysxchg} leverages Linux's Integrity Measurement Architecture (IMA) to
-authenticate filter-carrying binaries. Additionally, to address performance
-limitations in seccomp-BPF's filter installation procedure, we introduced
-\texttt{\xfilter}, a mechanism for fast filter installation and enforcement
-using a process-specific view of the kernel's system-call table.
-Our evaluation showed that \texttt{\sysxchg} with \texttt{\xfilter} is performant, incurring $\le 1.71\%$ slowdown on real-world
-programs in the PaSH benchmark suite, while removing
-excess system-call permissions, including security-critical calls, across
-program executions.
-
-\project{\texttt{\eclipse}}{eclipse}
-Speculative memory-error abuse attacks combine memory corruption with transient
-execution to defeat protections such as address-space randomization and pointer
-authentication. My collaborators and I co-designed and implemented \texttt{\eclipse},
-a compiler-assisted defense against this attack class. Its instrumentation
-links the target pointers of vulnerable indirect branches to preceding branch
-conditions through artificial data dependencies. These dependencies prevent
-a mispredicted path from using a corrupted pointer before the relevant
-condition resolves. We demonstrated protection against Speculative Probing
-and PACMAN-style attacks on x86-64 and ARM, including an attack that reveals
-kernel address randomization. On x86-64, our evaluation measured approximately
-0--9.5\% slowdown on SPEC CPU2017, up to 8.6\% on the real-world applications
-tested, and negligible overhead in the Linux kernel.
-
-\project{\texttt{\fineibt}}{fineibt}
-Intel's Indirect Branch Tracking (IBT) restricts indirect calls and jumps to
-marked entry points, but does not distinguish which marked target is
-appropriate for a particular transfer. Supporting shared libraries makes this
-policy especially permissive, because exported functions must also be marked.
-With collaborators at Brown and Intel, I co-developed \texttt{\fineibt} to enforce
-finer-grained control-flow integrity (CFI) on top of this hardware mechanism.
-Compact instrumentation passes a policy identifier at an indirect call and
-checks it at the target, preventing transfers to functions outside the allowed
-class. The enforcement mechanism is independent of how the policy is derived,
-so different analyses and CFI granularities can use the same instrumentation.
-We implemented \texttt{\fineibt} in LLVM on Linux and evaluated both performance and
-compatibility with modern software features. Slowdowns were at most 1.94\%
-on SPEC CPU2017 and $1.92\%$ on the real-world applications tested, outperforming
-Clang-CFI. \texttt{\fineibt} demonstrates how modest software instrumentation can turn
-a coarse hardware primitive into a more precise, deployable defense.
+Most of my work on hardening of native software systems was pursued along with
+collaborators from Brown during my postdoctoral research, starting with
+\texttt{\sysxchg}. The key motivation of \texttt{\sysxchg} was that, contrary
+to {\it the principle of least privilege (PoLP)}, Linux processes
+inherit access to a broad system-call interface.
+% giving compromised code a rich set of capabilities for further exploitation.
+Although past solutions, such
+as seccomp-BPF, allowed a process to restrict its system-call interface,
+children inherited those filters on fork and retained them across exec, making
+it difficult to enforce the PoLP for each program in a fork-exec chain.
+In \texttt{\sysxchg}, I co-designed a system-call
+filtering mechanism that enables programs to execute in accordance with the
+PoLP. At its core, there is a new primitive, the {\it exec filter}, which is
+embedded in the binary it applies to, and is automatically installed upon
+execve[at] once Linux's Integrity Measurement Architecture (IMA) authenticates
+the binary. Exec filters enable a new filtering model, the {\it exchange model},
+which, in contrast to seccomp-BPF's inheritance model, allows a program to
+replace a previously installed exec filter. 
+Additionally, to address performance
+limitations in seccomp-BPF's filter installation procedure, I co-introduced
+\texttt{\xfilter}, a mechanism for fast filter installation and
+enforcement using a process-specific view of the kernel's system-call table.
+Our evaluation on real-world programs showed that \texttt{\sysxchg} with
+\texttt{\xfilter} was performant, incurring $\le 1.71\%$ slowdown while removing
+excess system-call permissions, including
+security-critical calls across program executions.
 
 \project{\texttt{\epf}}{epf}
-The OS kernel is a particularly attractive target for adversaries,
-as its compromise can undermine the security of the entire system.
-Despite significant advances in defenses against kernel control-flow
-hijacking and data-oriented attacks, the increasing extensibility of
-modern OS kernels introduces new security challenges.
-Therefore, I started investigating the security ramifications of
-allowing user-space applications to delegate computations to the OS
-kernel through mechanisms such as BPF (Berkeley Packet Filter).
-BPF empowers user-space processes to offload computations to kernel
-space and customize kernel functionality by effectively providing
-a general-purpose, in-kernel virtual machine. To this end,
-I conceived, launched, and led \texttt{\epf} (Evil Packet Filter),
-an offensive security project investigating the implications
-of BPF for the security and robustness of the OS kernel.
-Specifically, as part of \texttt{\epf}, I introduced two novel attacks,
-dubbed \texttt{\epf-v1} (BPF-Reuse) and \texttt{\epf-v2} (BPF-ROP), demonstrating
-how (e)BPF can be abused to facilitate both code-reuse and
-data-oriented attacks, bypassing existing kernel defenses against
-such threats. \texttt{\epf-v1} leverages kernel memory corruption vulnerabilities
-to divert execution to unintended offsets within benign,
-verified BPF programs. This effectively enables the execution of
-unverified instructions, bypassing the constraints imposed by the BPF
-runtime and facilitating sandbox escapes, access-control violations,
-and privilege escalation. \texttt{\epf-v2} abuses valid, verified BPF programs to
-encode code-reuse payloads, thereby facilitating their injection into 
-kernel space. Fundamentally, both attacks exploit the ability to conceal 
-malicious payloads within seemingly benign BPF programs that pass 
-verification.
-We then developed defenses that separate BPF instructions from kernel data and
-protect BPF control flow, addressing the ways these attacks bypass existing
-kernel isolation mechanisms.
+Subsequently, I investigated the security ramifications of allowing user-space
+applications to run code inside the OS kernel. I focused specifically on the
+Berkeley Packet Filter (BPF), which provides a general-purpose virtual machine
+inside the kernel and applications may use it in order to offload computations
+to kernel space as well as to customize kernel functionality. In Evil Packet
+Filter (\texttt{\epf}), I first co-designed and co-implemented two attacks:
+(i) EPF-v1 (BPF-Reuse), which redirects execution through a corrupted kernel
+code pointer to unintended offsets within verified BPF code; and
+(ii) EPF-v2 (BPF-ROP), which embeds code-reuse payloads in valid BPF programs.
+Afterwards, since both attacks bypassed existing kernel isolation defenses and
+enabled
+privilege escalation by using malicious BPF payloads on both 32- and 64-bit
+x86 platforms, I co-designed and co-implemented low-overhead defenses that
+isolate BPF instructions from kernel data and protect the integrity of
+BPF program execution, with $\le 3\%$ overhead on BPF-heavy tasks.
+
+\project{\texttt{\eclipse}}{eclipse}
+During the second year of my postdoctoral work at Brown University, a new class
+of attacks emerged that combined memory corruption with speculative execution.
+Speculative Probing showed how this combination could defeat address-space
+layout randomization, and PACMAN-style attacks showed how to bypass pointer
+authentication. To defend against this class of attacks, I co-designed and
+co-implemented \texttt{\eclipse}, a compiler-assisted defense based on the
+observation that even during speculative execution, an instruction must wait
+for the values on which it depends. \texttt{\eclipse}'s compiler pass
+identifies
+indirect branches that can be reached speculatively, and introduces artificial
+data dependencies between their target pointers and the preceding branch
+conditions. These dependencies prevent a mispredicted path from using a
+corrupted pointer before the relevant condition resolves, while preserving
+normal execution on the correct path. By hardening only these vulnerable paths,
+\texttt{\eclipse} avoids disabling speculation or requiring the elimination of
+side channels. Across x86-64 and ARM, we demonstrated
+that \texttt{\eclipse} blocks Speculative Probing and PACMAN-style attacks,
+including an attack that defeats kernel address-space layout randomization,
+protecting both applications and the Linux kernel with negligible overhead.
+
+\project{\texttt{\fineibt}}{fineibt}
+My work on compiler-assisted defenses also explored how compiler instrumentation
+can strengthen hardware protection mechanisms. With collaborators from Brown
+University and Intel, I co-designed and co-implemented \texttt{\fineibt},
+which combines compiler-inserted checks with Intel's Indirect Branch Tracking
+(IBT) to enforce fine-grained control-flow integrity (CFI) across shared-library
+boundaries. IBT restricts indirect calls and jumps to marked entry points,
+but a function marked as a valid target for one indirect call is also a valid
+target for other indirect calls. This policy is especially permissive across
+shared libraries because exported functions must also be marked, further
+expanding the set of permitted targets. \texttt{\fineibt} narrows that set by
+instrumenting each indirect call site to pass an identifier for the class of
+targets permitted by the CFI policy. A compact check at the target verifies
+the identifier before execution proceeds, while direct calls bypass the check
+entirely. The same instrumentation supports policies of different granularities
+because the analysis that identifies permitted targets is independent of the
+mechanism that enforces the policy. A type-based policy, for example, restricts
+a call to functions whose type matches the one expected at that site. In
+\texttt{\fineibt}, we also redesigned the procedure linkage table to preserve
+enforcement across shared-library boundaries under both lazy and eager symbol
+binding. \texttt{\fineibt} was implemented in LLVM on Linux, and we
+evaluated its performance and compatibility with modern software features,
+showing that it incurs slowdowns $\le 1.92\%$ on the real-world applications,
+outperforming Clang-CFI. Intel adopted \texttt{\fineibt}, and a variant of it
+was incorporated into the Linux kernel v6.2 and onwards.
 
 \project{\texttt{\mystes}}{mystes}
-System-call interposition supports security enforcement and compatibility, but
-an interposer running inside an application must remain protected even if the
-application is compromised. With my collaborators, I co-designed and
-co-implemented \texttt{\mystes} for unmodified Linux applications. \texttt{\mystes} combines
-complementary Linux interposition interfaces for comprehensive mediation,
-binary rewriting for efficient interception, and hardware protection keys to
-isolate the interposer's state. Case studies include adaptive system-call
-filtering, enhanced execute-only memory, and integration of a user-space TCP/IP
-stack. In our evaluation, \texttt{\mystes} blocked all tested attacks while approaching
-the performance of interposers that provide weaker isolation. This work is
-currently under submission.
+In my current work on hardware-assisted defenses, I co-designed and
+co-implemented \texttt{\mystes}, along with collaborators from TU Delft,
+to provide secure, low-overhead system-call interposition for unmodified Linux
+applications. \texttt{\mystes} begins mediating system calls at program startup,
+when an external monitor intercepts calls until a faster in-process monitor is
+ready to take over. The in-process monitor uses binary rewriting to redirect
+system calls to its handlers and Linux Syscall User Dispatch (SUD) to
+intercept calls that rewriting misses, while hardware protection keys and
+sandboxing protect the monitor's state from compromised application code.
+One of our case study revisited the least-privilege problem discussed earlier:
+using \texttt{\mystes}, we enforced a distinct system-call policy for each
+program in a fork-exec chain entirely in user space, achieving near-native
+performance on production-scale applications, such as SQLite and memcached.
+We also used \texttt{\mystes} to strengthen execute-only memory protections
+and to integrate a user-space TCP/IP stack transparently with Redis.
+\texttt{\mystes} achieved Redis throughput $\le 2\%$ below that of a prior
+works with weaker isolation, while blocking all tested attacks,
+including those we identified during development.
 
 % \section{Vulnerability Management and Remediation}
 % Known vulnerabilities can remain in production while teams evaluate fixes and
 % prepare upgrades. My industry work connects evidence about deployed software
 % with decisions about which vulnerabilities to address first and how to
 % remediate them.
-%
+% Known vulnerabilities can remain in production while teams evaluate fixes and
+% prepare upgrades. My industry work connects evidence about deployed software
+% with decisions about which vulnerabilities to address first and how to
+% with decisions about which vulnerabilities to address first and how to
+% hich vulnerabilities to address first and how to
+% remediate them.
+% remediate them.
+% 
 % \project{Code-Aware Agent}{caa}
 % At Lacework, on Peter O'Hearn's Code Security team, I worked with Patrice
 % Godefroid on \texttt{\caa}. Package inventories and vulnerability databases can produce
