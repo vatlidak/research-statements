@@ -714,65 +714,93 @@ ready to take over. The in-process monitor uses binary rewriting to redirect
 system calls to its handlers and Linux Syscall User Dispatch (SUD) to
 intercept calls that rewriting misses, while hardware protection keys and
 sandboxing protect the monitor's state from compromised application code.
-One of our case study revisited the least-privilege problem discussed earlier:
+One of our case studies revisited the least-privilege problem discussed earlier:
 using \texttt{\mystes}, we enforced a distinct system-call policy for each
 program in a fork-exec chain entirely in user space, achieving near-native
 performance on production-scale applications, such as SQLite and memcached.
 We also used \texttt{\mystes} to strengthen execute-only memory protections
 and to integrate a user-space TCP/IP stack transparently with Redis.
-\texttt{\mystes} achieved Redis throughput $\le 2\%$ below that of a prior
+\texttt{\mystes} achieved Redis throughput $\le 2\%$ below that of prior
 works with weaker isolation, while blocking all tested attacks,
 including those we identified during development.
 
-% \section{Vulnerability Management and Remediation}
-% Known vulnerabilities can remain in production while teams evaluate fixes and
-% prepare upgrades. My industry work connects evidence about deployed software
-% with decisions about which vulnerabilities to address first and how to
-% remediate them.
-% Known vulnerabilities can remain in production while teams evaluate fixes and
-% prepare upgrades. My industry work connects evidence about deployed software
-% with decisions about which vulnerabilities to address first and how to
-% with decisions about which vulnerabilities to address first and how to
-% hich vulnerabilities to address first and how to
-% remediate them.
-% remediate them.
-% 
-% \project{Code-Aware Agent}{caa}
-% At Lacework, on Peter O'Hearn's Code Security team, I worked with Patrice
-% Godefroid on \texttt{\caa}. Package inventories and vulnerability databases can produce
-% more findings than a team can remediate quickly, while saying little about
-% whether an affected package runs in production. \texttt{\caa} continuously monitors
-% file-system activity, records when package files are opened or executed, and
-% sends package-activity information to the security platform. Correlating this
-% evidence with vulnerability findings lets teams focus remediation on packages
-% active in their environments. The monitoring must be inexpensive enough to
-% remain enabled throughout production execution. A publicly reported deployment
-% study covering 2,428 machines found that 79\% of the distinct vulnerable packages were
-% inactive during the observation period. This result shows how runtime evidence can help prioritize remediation.
-% The activity classification continues to update as workloads change, allowing
-% new activity to raise the priority of a previously inactive package. The project
-% connects my research on program behavior to the engineering requirements of
-% an always-running security product.
-% 
-% \project{Vulnerability remediation recommendations}{caa_patent}
-% I co-invented a vulnerability remediation recommendation mechanism that maps
-% known package vulnerabilities to candidate upgrades. The system organizes
-% recommendations in a version graph, helping operators compare which
-% vulnerabilities different upgrades repair. It can recommend a nearby version
-% that resolves vulnerabilities above a chosen severity threshold, limiting the
-% scope of the change an operator must evaluate. This patent-pending work
-% complements \texttt{\caa}'s prioritization evidence with guidance on concrete repair
-% choices. My experience at Lacework and Crash Override informs my interest in
-% connecting discovery and protection to the operational process of deploying
-% and validating fixes.
-% 
-% \Needspace{13\baselineskip}
-% \section{Operating System Abstractions}
-% My work on trustworthy systems also examines whether the interfaces provided
-% by an operating system match the needs of the applications built on it.
-% Measurement of these interfaces informs where testing and protection mechanisms
-% should operate.
-% 
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
+
+\vspace{-0.5em}
+\section{Vulnerability Management and Remediation}
+\vspace{-0.5em}
+Despite advances in automated software testing and hardening, some exploitable
+vulnerabilities will inevitably reach production. In practice, teams must,
+therefore, decide which vulnerabilities to remediate first and which upgrades
+will address them.
+To support such
+decisions, at Lacework, I co-developed industry solutions that combine runtime
+evidence with static analysis to prioritize vulnerabilities in deployed
+packages~\cite{caa} and use package-version information to recommend
+upgrades~\cite{caa_patent}. At Crash Override, I extended the use of runtime
+evidence to CI/CD pipelines and developed a container-native system-call
+monitoring technique used to establish code provenance
+and to support software supply-chain forensics~\cite{crashoverride}.
+
+\project{Code-Aware Agent}{caa}
+At Lacework (acquired by Fortinet in August 2024),
+I worked on Peter O'Hearn's Code Security
+team for almost two years and, along with Patrice
+Godefroid, I co-developed and co-implemented the
+\textit{\textbf{\codeawareagent}} \textbf{(\texttt{\caa})}. Our key insight in
+developing \texttt{\caa} was that any system matching a package inventory
+against vulnerability databases produces more findings than a team can
+address at once, while revealing little about which affected packages are
+actively used in production. To address the alert fatigue that users of previous
+tools faced, \texttt{\caa} continuously monitored file-system activity and
+reported when workloads open or execute files belonging to an installed package.
+The security platform then correlated these observations with vulnerability
+findings so that teams can prioritize fixes for packages active in production.
+As workloads change, evidence that a previously inactive package is now in
+use can raise its patching priority because the vulnerable code may now be
+reachable in production, and thus exploitable.
+Lacework integrated \texttt{\caa} into its
+commercial Code Security offering in November~2023~\cite{lacework_code_security}.
+
+\project{Vulnerability Remediation Recommendations}{caa_patent}
+Once a team has prioritized a vulnerable package for remediation, it must
+decide which version to deploy while limiting disruptions to running systems.
+To guide such decisions,
+I co-invented Lacework's patent-pending
+\textbf{\textit{\caapatent}}. The system
+organizes candidate upgrades in a version graph and identifies which known
+vulnerabilities each upgrade resolves. Given a severity threshold, it can
+recommend a version that fixes the vulnerabilities above that threshold,
+while remaining close to the version already deployed to limit the potential
+of introducing breaking changes.
+%This limits the
+%scope of the change the team must validate and shows which findings the
+%upgrade would resolve.
+Similarly to \texttt{\caa}, Lacework also integrated the recommendation
+system into its
+commercial Code Security offering in November~2023~\cite{lacework_code_security}.
+
+\project{Container-Native CI/CD Monitoring}{crashoverride}
+At Crash Override, I extended my work on runtime evidence to the CI/CD
+pipelines that build and package software. A build log may show that a job
+installed a dependency, yet reveal little about which of its files were
+later executed, which network endpoints its code contacted, or which
+artifacts it helped produce. To answer these questions, I developed a
+container-native monitoring technique that uses dynamic instrumentation
+to intercept and record system calls. Specifically, I designed and
+implemented a wrapper for the Open Container Initiative (OCI) runtime
+that starts a monitor inside each container belonging to a monitored job,
+including nested build containers. Each monitor sends its events to a
+per-job collector, which attributes file accesses, program executions,
+and network connections to individual processes and tracks how data moves
+between them. For example, when a build step downloads data and pipes it
+to a child process, the collector can trace that input to the files the
+child subsequently writes. This record helps establish the provenance of
+build artifacts and allows investigators to reconstruct how a suspect
+dependency was used and which outputs it may have affected.
+
+\Needspace{13\baselineskip}
+\section{Future Directions}
 % \project{POSIX abstractions}{posix}
 % POSIX was designed to make applications portable across UNIX-based operating
 % systems, but modern applications increasingly need abstractions that its API
@@ -792,10 +820,7 @@ including those we identified during development.
 % important foundation while its role as an application-facing portability
 % interface weakens, with implications for operating system design and future
 % standardization.
-% 
-% 
-% 
-% \section{Future Directions}
+%
 % I am extending this agenda to systems built around AI agents, where learned
 % components interact with stateful software, external tools, and operating
 % system resources. Current projects in my group at Athens examine agent
