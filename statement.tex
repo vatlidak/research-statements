@@ -232,7 +232,7 @@ Furthermore, the bottom-up fuzzing approach first introduced in
 \texttt{\ivysyn} and later extended in
 \texttt{\fuzzwarp} has so far helped uncover 160
 previously unknown bugs, including vulnerabilities assigned 39 CVEs, in
-TensorFlow and PyTorch
+TensorFlow and PyTorch.
 %---widely deployed frameworks underpinning machine
 %learning applications used by billions of people.
 Both tools are open
@@ -250,7 +250,7 @@ framework for testing complete satellite communication protocol
 stacks with inter-layer
 temporal dependencies. Applied to four major versions of NASA's CryptoLib
 implementation of the Space Data Link Security protocol, it has so far
-uncovered multiple developer-confirmed errors, including CVEs assigned.
+uncovered multiple developer-confirmed errors, including vulnerabilities assigned CVEs.
 % a vulnerability assigned a CVE.
 
 On the software hardening front, my work on \texttt{\pixeldp} was the first
@@ -307,12 +307,12 @@ interpretation) can, in theory, generate targeted test cases that satisfy
 complex conditions needed to uncover subtle bugs, but at what cost?
 Applying such techniques to production systems requires substantial engineering
 effort, and my position is that trading completeness of test case generation
-in favor of the ability to quicker give developers sound findings (i.e.,
+in favor of the ability to give developers sound findings more quickly (i.e.,
 accompanied by concrete, failing test cases) ultimately helps
 fix more software errors before they reach production.
 
 Overall, I view any unintended system behavior as a potential error that
-may undermine the system's trustworthiness, and must be tested against.
+may undermine the system's trustworthiness, and must be tested for.
 I have served this view over the past decade across a wide range of systems and
 software error classes: from traditional correctness, security, and
 reliability issues in production cloud
@@ -325,7 +325,7 @@ adversarial perturbations in machine learning
 systems~\cite{fairtest,pixeldp}.
 
 \project{\texttt{\restler}}{restler}
-I first pursued my vision on black-box, model-based software testing
+I first pursued my vision in black-box, model-based software testing
 during my Ph.D.~\cite{dissertation} at Columbia
 University in parallel with multiple subsequent internships at
 Microsoft Research, when I introduced the idea of {\it stateful REST API
@@ -357,7 +357,7 @@ established stateful REST API fuzzing as the de-facto way to automatically test
 cloud services through their APIs and paved the way for a growing body of
 research as well as for a  sustained
 technology transfer into Microsoft’s testing infrastructure. In fact, since 2017,
-multiple full-time software engineers have worked on RESTler, which, Microsoft
+multiple full-time software engineers have worked on RESTler, which Microsoft
 eventually open-sourced in 2020. \texttt{\restler} has been used internally by
 multiple Microsoft teams for security, reliability, functional correctness,
 and regression testing, finding hundreds of bugs in production O365, Azure,
@@ -366,17 +366,18 @@ businesses.
 
 \project{Checking security properties of REST APIs}{restler2}
 The first implementation of stateful REST API fuzzing in \texttt{\restler}
-focused only reliability and functional correctness crashes. Therefore, I
+focused only on crashes affecting reliability and functional correctness.
+Therefore, I
 subsequently introduced desirable security properties---capturing
-violations such access to deleted resources, stale resources,
-and violations user namespaces and resource
+violations such as access to deleted resources, stale resources,
+and violations of user namespaces and resource
 isolation---and implemented modular
 \textit{\textbf{\activecheckers}}~\cite{restler2} that
 generate additional test sequences specifically intended to test for
 violations of these properties.
 The active checkers integrate with stateful exploration, and then each checker
-actively tries to violate a specific propery by generating
-targeted additonal tests.
+actively tries to violate a specific property by generating
+targeted additional tests.
 Across all production Azure and Office 365 services tested with stateful REST
 API fuzzing, about one third of all bugs found are rule violations uncovered
 via active checkers, with implications on resource hijacking,
@@ -408,12 +409,12 @@ $29$ new bugs that were beyond reach for \texttt{\restler}.
 
 \project{\texttt{\fairtest}}{fairtest}
 Beyond traditional correctness and security errors, during my Ph.D., I also
-sought for new classes of bugs on applications that were emmergent at the time.
+sought new classes of bugs in applications that were emergent at the time.
 In particular, machine learning systems making data-driven decisions---such as,
 for example, advertisement services deployed in the wild---may treat specific
 user subpopulations unfairly or offensively. I argued that such cases of
 {\it unwarranted associations} between system outputs and user
-subpopulations is unintended system behaviour, and constitutes a new class of
+subpopulations are unintended system behavior, and constitute a new class of
 algorithmic discrimination bugs. Therefore,
 along with collaborators from EPFL, I co-developed
 \texttt{\fairtest} to detect them. \texttt{\fairtest} combines investigative
@@ -431,7 +432,7 @@ racial labels in an image tagging application.
 Post-Ph.D, I introduced the idea of
 {\it bottom-up fuzzing} to test multilayer software stacks that consist of
 different layers of abstraction, often implemented using a combination of
-native and managed languages with different security assumption.
+native and managed languages with different security assumptions.
 For this research direction, I
 received a $\$318,288$ award through the NSF/CRA Computing Innovation Fellows
 2020 program, supporting my postdoctoral research at Brown University,
@@ -446,7 +447,7 @@ on low-level kernel code. Then, given a set of offending inputs that trigger mem
 safety (and runtime) errors in low-level, native (C/C++) code, \texttt{\ivysyn}
 automatically synthesizes code snippets in high-level languages (e.g., in
 Python), which propagate error-triggering input via high(er)-level APIs.
-Such code snippets essentially act as ``Proof-of-Vulnerability'' (PoVs),
+Such code snippets essentially act as ``Proof of Vulnerability'' (PoVs),
 as they demonstrate the existence of bugs in native code that an attacker
 can target through various high-level APIs. Our evaluation showed that \texttt{\ivysyn}
 significantly outperformed past approaches, both in terms of efficiency and
@@ -473,7 +474,7 @@ Sanitizer to attribute asynchronous memory faults to their triggering inputs.
 \texttt{\fuzzwarp} employs mutations that target dimension-product overflows,
 boundary values, and
 zero-dimension tensors. Akin to \texttt{\ivysyn}, it also lifts low-level
-failures into reproducible Python API ``Proof-of-Vulnerability`` snippets
+failures into reproducible Python API ``Proof of Vulnerability'' snippets
 (PoVs). Across extensive fuzzing campaigns on both TensorFlow and PyTorch,
 \texttt{\fuzzwarp} consistently outperformed existing deep-learning fuzzers
 and uncovered $99$ previously-unknown GPU-specific memory-safety bugs.
