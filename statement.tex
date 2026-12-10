@@ -539,7 +539,8 @@ most of which required complex, multi-message sequences to trigger. Of those
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
 
 \section{Systematic Software Hardening}
-My work on software hardening complements my work on automated software testing.
+My work on software hardening complements the automated testing techniques that
+I develop.
 As explained earlier, I view any unintended system behavior as a potential error
 that can undermine the system's trustworthiness. Although testing can uncover
 such errors and give developers the evidence needed to fix them, it is
@@ -549,7 +550,7 @@ provides an additional line of defense by limiting what attackers can
 accomplish on a deployed system, even when they exploit vulnerabilities that
 remain unknown to the system owners.
 
-In native software, I use existing operating system mechanisms, compiler
+In native software systems, I use existing operating system mechanisms, compiler
 instrumentation, and hardware features to enforce restrictions that hold across
 classes of attacks. Specifically, at the boundary between user space and the
 kernel, I use system-call filtering to
@@ -572,23 +573,43 @@ guarantees, such as differential privacy, to build defenses with certified
 robustness guarantees against adversarial attacks~\cite{pixeldp}.
 
 \project{\texttt{\pixeldp}}{pixeldp}
-Machine learning models increasingly make decisions in applications such as
-autonomous driving, malware classification, and face recognition. Their
-susceptibility to adversarial inputs calls for systematic protection alongside
-hardening of the software that executes them. With collaborators at Columbia,
-I co-developed \texttt{\pixeldp}, which connects robustness to adversarial examples with
-differential privacy (DP). \texttt{\pixeldp} adds calibrated noise to a part of the model
+During the final years of my Ph.D., machine learning systems were already in
+use for autonomous driving, malware classification, and face recognition.
+What surprised me at the time was the susceptibility of machine learning models
+to a new class of attacks under which carefully-chosen adversarial perturbations
+could alter a model's prediction and force targeted misclassifications.
+These attacks, today commonly known as adversarial attacks, are inherent to
+machine learning
+systems, and had led to an arms race in which
+new attacks repeatedly defeated proposed ad-hoc defenses, making the need for
+defenses with formal guarantees evident. Together with collaborators from
+Columbia University, I co-designed and co-developed \texttt{\pixeldp},
+a system using differential privacy to harden machine learning models against
+adversarial inputs, {\it with provable robustness guarantees}.
+
+Our novel use of differential privacy enabled certified defenses for machine
+learning systems that scaled to large neural networks and production datasets,
+substantially beyond the reach of earlier approaches that were based on
+constraint solving and optimization. Our seminal \texttt{\pixeldp} paper has
+received more than $1,500$ citations, and has helped establish randomized
+smoothing as a scalable approach to certified robustness.
+\texttt{\pixeldp} adds calibrated noise to a part of the model
 with bounded sensitivity, limiting how much the distribution of prediction
-scores can change under a bounded input perturbation. DP's post-processing
-property preserves the bound through subsequent computation. At inference
-time, repeated randomized evaluations and confidence bounds support certificates
-for individual predictions, establishing robustness to any attack within a
-specified perturbation radius. We evaluated \texttt{\pixeldp} on five datasets, including
-ImageNet with Inception-v3, demonstrating that certification can scale to large
-networks. I also conceived, designed, and implemented a deployment architecture
-that places a small hardened model before an existing trained classifier. This
-work extends systems hardening to the behavior of learned components while
-making the tradeoffs among accuracy, noise, and certified radius explicit.
+scores can change under a bounded input perturbation, while the post-processing
+property of differential privacy guarantees that the bound is preserved through
+subsequent computation. At inference time, \texttt{\pixeldp} uses Monte Carlo
+sampling to estimate each class's expected prediction score and computes
+confidence bounds on those estimates. When the bounds establish a sufficient
+margin between the leading class and every alternative, \texttt{\pixeldp}
+certifies, at the chosen confidence level, that the prediction is robust to all
+input perturbations within the specified radius.
+We evaluated \texttt{\pixeldp} on five datasets,
+including ImageNet with Inception-v3, demonstrating that certification can
+scale to large networks. As part of this work, I conceived, designed, and
+implemented a firewall-like security architecture that uses \texttt{\pixeldp}
+to prepend a small, hardened model to an existing, already trained one,
+strengthening its robustness. Such an architecture is common for hardening
+traditional software systems, but unique in machine learning systems.
 
 \project{\texttt{\sysxchg}}{sysxchg}
 Linux programs inherit access to a broad system-call interface, giving 
