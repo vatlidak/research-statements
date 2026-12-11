@@ -88,21 +88,30 @@ introduce vulnerabilities, putting an entire system at risk. Unfortunately,
 the recent
 rapid adoption of agentic software development has further amplified this
 challenge by enabling teams to generate vast amounts of code from
-natural-language specifications. It is therefore of paramount importance to
-\textbf{ensure that software systems remain trustworthy}
-% and operate in a correct, robust, secure, and reliable manner
-in the face of both benign
-failures and deliberate attacks.
-But how can we systematically uncover latent
-software errors that may cause unexpected failures or enable attacks? How can
-we defend against classes of attacks, including those exploiting unknown
-vulnerabilities? And how should we manage the risks of known vulnerabilities
-until patches are deployed?
+natural-language specifications. How, then, can we ensure that software
+systems remain trustworthy in the face of both benign failures and deliberate
+attacks?
 
-% XXX: Position here.
-Over the past decade, my research has sought to address these questions through
-complementary efforts across \textbf{automated software testing},
-\textbf{software hardening}, and \textbf{vulnerability management}.
+% It is therefore of paramount importance to
+% \textbf{ensure that software systems remain trustworthy}
+% % and operate in a correct, robust, secure, and reliable manner
+% in the face of both benign
+% failures and deliberate attacks.
+% But how can we systematically uncover latent
+% software errors that may cause unexpected failures or enable attacks? How can
+% we defend against classes of attacks, including those exploiting unknown
+% vulnerabilities? And how should we manage the risks of known vulnerabilities
+% until patches are deployed?
+
+My position is that {\bf keeping software systems trustworthy} requires
+uncovering
+as many defects as possible before they reach production, preventing entire
+classes of attacks from exploiting defects that have escaped detection,
+and managing the risks of known vulnerabilities until available patches
+are deployed. Over the past decade, I have served this vision via complementary
+efforts across the areas of automated
+\textbf{software testing}, \textbf{software hardening},
+and \textbf{vulnerability management}.
 Specifically, in
 automated software testing, I develop
 techniques that uncover software errors before they reach production
@@ -313,7 +322,6 @@ in favor of the ability to give developers sound findings more quickly (i.e.,
 accompanied by concrete, failing test cases) ultimately helps
 fix more software errors before they reach production.
 
-% XXX: Bold?
 Overall, I view any unintended system behavior as a potential error that
 may undermine the system's trustworthiness, and must be tested for.
 I have served this view over the past decade across a wide range of systems and
@@ -801,80 +809,78 @@ dependency was used and which outputs it may have affected.
 
 \Needspace{13\baselineskip}
 \section{Future Directions}
-% \project{POSIX abstractions}{posix}
-% POSIX was designed to make applications portable across UNIX-based operating
-% systems, but modern applications increasingly need abstractions that its API
-% does not provide. To understand how this gap affects software, we measured
-% POSIX use in applications on Android, OS X, and Ubuntu, combining detailed
-% execution traces with an analysis of 1.1 million Android applications. We found
-% that applications often obtain communication, concurrency, storage, and graphics
-% services through platform-specific libraries built on top of POSIX. This
-% layering can create mismatches and inefficiencies between the operations
-% applications need and the interfaces available to implement them. It can also
-% create security risks: newer abstractions rely heavily on extension interfaces
-% such as ioctl, whose higher-level meaning the OS cannot readily mediate.
-% Responsibility for enforcing coherent protections then falls to user-space
-% libraries and device drivers. Although similar needs are driving new
-% abstractions across the three systems, their interfaces are diverging rather
-% than forming a shared standard. Our findings show that POSIX remains an
-% important foundation while its role as an application-facing portability
-% interface weakens, with implications for operating system design and future
-% standardization.
-%
-% I am extending this agenda to systems built around AI agents, where learned
-% components interact with stateful software, external tools, and operating
-% system resources. Current projects in my group at Athens examine agent
-% harnesses, model backdoors, and OS abstractions. I plan to connect these
-% investigations through three directions.
-% 
-% {\noindent~\circled{1}~\textbf{Operating System Abstractions for Agentic Workloads.}}
-% When mobile applications began relying on new platform services, my POSIX
-% study measured how applications used existing operating system abstractions and
-% where they depended on platform-specific interfaces. Agentic workloads may
-% signal a similar shift. A single task can combine accelerator-backed inference,
-% large model weights and inference caches, and short-lived tool processes that
-% access files, networks, and external services. I will trace representative
-% agent applications across local and hosted inference to measure which POSIX
-% interfaces they use, which operations go through runtimes or device drivers,
-% and where those interfaces impose overhead or require broad permissions. I
-% will use these measurements to assess where existing interfaces suffice and
-% where new abstractions could improve performance or make least privilege
-% easier to enforce. Candidates include resource accounting across inference and
-% tool processes and revocable access to resources for the duration of a task.
-% 
-% \par\medskip
-% {\noindent~\circled{2}~\textbf{Stateful Testing of Concurrent Agent Systems.}}
-% Agent harnesses and multi-agent applications are stateful, concurrent systems.
-% Agents can share task state, run tools in parallel, and retry operations whose
-% outcomes are uncertain. A late tool response can overwrite a newer result,
-% two agents can act on the same stale state, and a retry can duplicate an
-% external action. \texttt{\restler} showed how to infer dependencies and use feedback to
-% reach service states that isolated requests miss. I will build on that work
-% by combining stateful fuzzing with software model checking. I will model task
-% state, tool calls, and their dependencies, then use bounded model checking to
-% explore event orderings involving parallel calls, timeouts, and cancellations.
-% I will use the resulting schedules to guide fuzzing of real harnesses and
-% multi-agent applications, checking properties such as whether cancelled tasks
-% stop producing side effects and whether concurrent updates preserve task
-% state. The goal is to produce reproducible traces that identify both the
-% violated property and the event ordering that triggered it.
-% 
-% \par\medskip
-% {\noindent~\circled{3}~\textbf{Hardening of Agentic Systems.}}
-% The ability to run inference on their own infrastructure and fine-tune models
-% for specific tasks may lead more organizations to deploy open-weight models
-% in the coming years.
-% Agentic systems can incorporate third-party open-weight models whose behavior
-% changes when an input activates a hidden backdoor. In a system that can invoke
-% tools, a triggered response can lead to actions that affect files or external
-% services. In \texttt{\pixeldp}, I helped develop certified robustness guarantees against
-% bounded input perturbations and designed a small hardened component that could
-% be placed in front of an existing model. I will investigate whether similar
-% architectures can reduce the likelihood of activating unknown backdoors while
-% preserving the information an agent needs to complete its task. I will also
-% study which guarantees a harness can enforce on tool use even if the model's
-% behavior changes. I will evaluate these protections by measuring backdoor
-% activation, policy violations, and legitimate task completion.
+My work on trustworthy software combines automated testing to uncover
+defects, software hardening to limit what attackers can accomplish, and
+vulnerability management to prioritize and remediate known flaws in
+production. I am extending these efforts to the software stacks built
+around AI agents. As agents become more deeply integrated into software,
+I expect agent harnesses to become the de facto runtimes on which developers
+build agentic applications. A language model proposes actions, while the
+harness schedules their execution, maintains shared state, and mediates
+access to tools and operating system resources. These responsibilities make
+harnesses complex, stateful, concurrent systems. A late tool response can
+overwrite a newer result, and a retry after a timeout can repeat an
+external action that has already succeeded. Although these runtimes are
+still evolving, their rapid adoption makes it important to invest in
+systematic testing and hardening now, before applications come to depend
+on execution and security guarantees that their harnesses cannot provide.
+My group at the University of Athens is pursuing this agenda through three
+complementary directions: \textbf{Stateful Testing of Concurrent Agent
+Systems}, \textbf{Hardening of Agentic Systems}, and \textbf{Operating
+System Abstractions for Agentic Workloads}. I am always looking for
+academic collaborators and industry partners to develop these techniques
+with us and evaluate them on the workloads and failure modes encountered
+in production.
+
+\par\medskip
+{\noindent~\circled{1}~\textbf{Stateful Testing of Concurrent Agent Systems.}}
+Agent harnesses and multi-agent applications are stateful, concurrent systems.
+Agents can share task state, run tools in parallel, and retry operations whose
+outcomes are uncertain. A late tool response can overwrite a newer result,
+two agents can act on the same stale state, and a retry can duplicate an
+external action. \texttt{\restler} showed how to infer dependencies and use feedback to
+reach service states that isolated requests miss. I will build on that work
+by combining stateful fuzzing with software model checking. I will model task
+state, tool calls, and their dependencies, then use bounded model checking to
+explore event orderings involving parallel calls, timeouts, and cancellations.
+I will use the resulting schedules to guide fuzzing of real harnesses and
+multi-agent applications, checking properties such as whether cancelled tasks
+stop producing side effects and whether concurrent updates preserve task
+state. The goal is to produce reproducible traces that identify both the
+violated property and the event ordering that triggered it.
+
+\par\medskip
+{\noindent~\circled{2}~\textbf{Operating System Abstractions for Agentic Workloads.}}
+When mobile applications began relying on new platform services, my POSIX
+study measured how applications used existing operating system abstractions and
+where they depended on platform-specific interfaces. Agentic workloads may
+signal a similar shift. A single task can combine accelerator-backed inference,
+large model weights and inference caches, and short-lived tool processes that
+access files, networks, and external services. I will trace representative
+agent applications across local and hosted inference to measure which POSIX
+interfaces they use, which operations go through runtimes or device drivers,
+and where those interfaces impose overhead or require broad permissions. I
+will use these measurements to assess where existing interfaces suffice and
+where new abstractions could improve performance or make least privilege
+easier to enforce. Candidates include resource accounting across inference and
+tool processes and revocable access to resources for the duration of a task.
+
+\par\medskip
+{\noindent~\circled{3}~\textbf{Hardening of Agentic Systems.}}
+The ability to run inference on their own infrastructure and fine-tune models
+for specific tasks may lead more organizations to deploy open-weight models
+in the coming years.
+Agentic systems can incorporate third-party open-weight models whose behavior
+changes when an input activates a hidden backdoor. In a system that can invoke
+tools, a triggered response can lead to actions that affect files or external
+services. In \texttt{\pixeldp}, I helped develop certified robustness guarantees against
+bounded input perturbations and designed a small hardened component that could
+be placed in front of an existing model. I will investigate whether similar
+architectures can reduce the likelihood of activating unknown backdoors while
+preserving the information an agent needs to complete its task. I will also
+study which guarantees a harness can enforce on tool use even if the model's
+behavior changes. I will evaluate these protections by measuring backdoor
+activation, policy violations, and legitimate task completion.
 
 \renewcommand{\refname}{References}
 \small{
