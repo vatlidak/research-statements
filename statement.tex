@@ -809,38 +809,41 @@ dependency was used and which outputs it may have affected.
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
 
 \Needspace{13\baselineskip}
+\vspace{-0.5em}
 \section{Future Directions}
+\vspace{-0.5em}
 My work over the past decade has sought
 to ensure that software systems remain trustworthy by combining
 automated software testing to uncover defects, software hardening to limit what
 attackers can accomplish,
 % by abusing defects that were not detected during testing,
 and vulnerability management to help prioritize and
-remediate known vulnerabilities. I will continue to serve this vision by
-advancing software testing and hardening in {\it established domains} of
-traditional {\it native software systems}, while also seeking to extend
-these efforts to {\it emerging domains} of {\it agentic software systems}.
+remediate known vulnerabilities. I will continue to serve this vision on
+established domains of traditional, native software systems, while I will
+also seek to extend my efforts to the emerging domain of agentic software
+systems.
 
 \par\medskip
 {\noindent$\blacktriangleright$~\textbf{Native Software Systems.}}
-In testing, I will extend \texttt{\stratofuzz} beyond satellite
-communications to other complete protocol stacks with inter-layer temporal
-dependencies. I will examine which dependencies a model must capture to
-reach deeper protocol states and detect when an implementation incorrectly
-accepts or rejects a message. I will also bring stateful testing to the
-kernel. A thesis I currently supervise, \textit{Uncovering Temporal Bugs
-through Stateful Fuzzing}, investigates whether tracking object lifetimes
-across sequences of kernel operations can reveal use-after-free errors that
-tests of individual operations would miss. The connection to my earlier
-work on REST APIs is the role of resource lifetime: just as my active
-checkers tested whether a resource remained accessible after deletion, this
-work tests whether a kernel object remains accessible after it has been
-freed. In hardening, I will build on \texttt{\eclipse}, \texttt{\fineibt},
-and \texttt{\mystes} to investigate how compiler analysis and binary
-rewriting can use hardware mechanisms such as Intel CET, Intel MPK, and
-CHERI capabilities to enforce least privilege at component boundaries.
-I will evaluate which restrictions on control flow and memory access each
-mechanism can enforce and at what cost.
+In native software systems,
+two of the avenues that I intend to in the near future
+include harnessing temporal bugs in the Linux kernel as well as
+exploring how compilers and hardware can work together to isolate software
+components. On the first front, I am currently supervising a thesis whose
+goal is to uncover temporal bugs, such as use-after-free (UAF) and
+time-of-check-to-time-of-use (TOCTOU) errors, in the Linux kernel by using stateful
+fuzzing. The core questions we seek to answer are: whether model-based,
+stateful testing can expose temporal errors by tracking how object lifetimes
+and shared state evolve across kernel operations; and, how much can
+partial-order reduction narrow the search while preserving the execution
+orderings that matter. In parallel, on the second front, I plan to build on
+\texttt{\eclipse}, \texttt{\fineibt}, and \texttt{mystes}
+to explore how compiler-assisted techniques combined with
+hardware features, such as Intel CET, Intel MPK, and CHERI capabilities to
+enforce the principle of least privilege across application component
+boundaries. I plan to evaluate the protection these techniques provide against
+memory-safety vulnerabilities,
+the runtime overhead they introduce, and the application changes they may require.
 
 \par\medskip
 {\noindent$\blacktriangleright$~\textbf{Agentic Software Systems.}}
