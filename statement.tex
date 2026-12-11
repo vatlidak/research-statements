@@ -103,11 +103,11 @@ attacks?
 % vulnerabilities? And how should we manage the risks of known vulnerabilities
 % until patches are deployed?
 
-My position is that {\bf keeping software systems trustworthy} requires
+My position is that keeping software systems trustworthy requires
 uncovering
 as many defects as possible before they reach production, preventing entire
 classes of attacks from exploiting defects that have escaped detection,
-and managing the risks of known vulnerabilities until available patches
+and managing the risk of known vulnerabilities until available patches
 are deployed. Over the past decade, I have served this vision via complementary
 efforts across the areas of automated
 \textbf{software testing}, \textbf{software hardening},
@@ -130,7 +130,7 @@ which known vulnerabilities must be fixed first~\cite{caa,caa_patent}.
 
 My work on automated software testing seeks to develop {\it model-based}
 techniques
-that use a system’s inferred structure to generate stateful test sequences,
+that use a system's inferred structure to generate stateful test sequences,
 combined with execution feedback to guide exploration of large search spaces.
 I first pursued this direction during my Ph.D.~\cite{dissertation} at Columbia
 University and my internships at
@@ -261,8 +261,7 @@ stacks with inter-layer
 temporal dependencies. Applied to four major versions of NASA's CryptoLib
 implementation of the Space Data Link Security protocol, it has so far
 uncovered multiple developer-confirmed errors,
-including vulnerabilities assigned CVEs.
-% a vulnerability assigned a CVE.
+including a vulnerability assigned a CVE.
 
 On the software hardening front, my work on \texttt{\pixeldp} was the first
 to establish a connection between differential privacy and certified
@@ -277,7 +276,7 @@ scalable approach to certified robustness.
 In operating-system hardening, \texttt{\fineibt} was adopted by Intel, and a
 variant of it was upstreamed to the Linux kernel v$6.2$, translating our
 research on fine-grained control-flow protection into a production operating
-system~\cite{fineibt_artifact}. Finally, \texttt{\epf} demonstrated how
+system~\cite{fineibt_artifact,fineibt_linux}. Finally, \texttt{\epf} demonstrated how
 verified BPF programs could conceal kernel exploitation payloads that bypass
 isolation defenses, provided defenses against these
 attacks, and was recognized as the runner-up for the
@@ -367,7 +366,7 @@ Our seminal \restlerpaper
 established stateful REST API fuzzing as the de-facto way to automatically test
 cloud services through their APIs and paved the way for a growing body of
 research as well as for a  sustained
-technology transfer into Microsoft’s testing infrastructure. In fact,
+technology transfer into Microsoft's testing infrastructure. In fact,
 since 2017,
 multiple full-time software engineers have worked on RESTler, which Microsoft
 eventually open-sourced in 2020. \texttt{\restler} has been used internally by
@@ -491,7 +490,7 @@ strategies. Across five popular ORMs and four database engines, \cynthia
 uncovered multiple previously-unknown bugs, including three release blockers.
 
 \project{\texttt{\fuzzwarp}}{fuzzwarp}
-During the first year of my tenure in the Department of Informatics and
+During the first year of my appointment in the Department of Informatics and
 Telecommunications, at
 the University of Athens, I worked on extending IvySyn's bottom-up
 testing approach to GPU kernels. Along with collaborators from Brown University
@@ -517,7 +516,7 @@ failures into reproducible Python API ``Proof of Vulnerability'' snippets
 and uncovered $99$ previously-unknown GPU-specific memory-safety bugs.
 
 \project{\texttt{\stratofuzz}}{stratofuzz}
-Currently, during the second year of my tenure in the Department of Informatics
+Currently, during the second year of my appointment in the Department of Informatics
 and Telecommunications, I am extending my decade-long work on stateful,
 model-based testing
 to test satellite communication protocol stacks. Along with
@@ -537,7 +536,7 @@ behavior, and guide state-space exploration.
 We instantiated \texttt{\stratofuzz} for a complete CCSDS stack
 protected by Space Data Link Security, covering ground and space segments.
 Without seeds or coverage feedback, \texttt{\stratofuzz}
-consistently achieved significantly higher coverage on NASA’s CryptoLib than
+consistently achieved significantly higher coverage on NASA's CryptoLib than
 AFLNet and StateAFL. 
 Across four major CryptoLib versions, \texttt{\stratofuzz}
 uncovered $29$ previously-unknown bugs,
@@ -710,7 +709,7 @@ binding. \texttt{\fineibt} was implemented in LLVM on Linux, and we
 evaluated its performance and compatibility with modern software features,
 showing that it incurs slowdowns $\le 1.92\%$ on the real-world applications,
 outperforming Clang-CFI. Intel adopted \texttt{\fineibt}, and a variant of it
-was incorporated into the Linux kernel v6.2 and onwards.
+was incorporated into the Linux kernel v6.2 and onwards~\cite{fineibt_linux}.
 
 \project{\texttt{\mystes}}{mystes}
 In my current work on hardware-assisted defenses, I co-designed and
@@ -807,80 +806,118 @@ child subsequently writes. This record helps establish the provenance of
 build artifacts and allows investigators to reconstruct how a suspect
 dependency was used and which outputs it may have affected.
 
+% ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
+
 \Needspace{13\baselineskip}
 \section{Future Directions}
-My work on trustworthy software combines automated testing to uncover
-defects, software hardening to limit what attackers can accomplish, and
-vulnerability management to prioritize and remediate known flaws in
-production. I am extending these efforts to the software stacks built
-around AI agents. As agents become more deeply integrated into software,
-I expect agent harnesses to become the de facto runtimes on which developers
-build agentic applications. A language model proposes actions, while the
-harness schedules their execution, maintains shared state, and mediates
-access to tools and operating system resources. These responsibilities make
-harnesses complex, stateful, concurrent systems. A late tool response can
-overwrite a newer result, and a retry after a timeout can repeat an
-external action that has already succeeded. Although these runtimes are
-still evolving, their rapid adoption makes it important to invest in
-systematic testing and hardening now, before applications come to depend
-on execution and security guarantees that their harnesses cannot provide.
-My group at the University of Athens is pursuing this agenda through three
-complementary directions: \textbf{Stateful Testing of Concurrent Agent
-Systems}, \textbf{Hardening of Agentic Systems}, and \textbf{Operating
-System Abstractions for Agentic Workloads}. I am always looking for
-academic collaborators and industry partners to develop these techniques
-with us and evaluate them on the workloads and failure modes encountered
-in production.
+My work over the past decade has sought
+to ensure that software systems remain trustworthy by combining
+automated software testing to uncover defects, software hardening to limit what
+attackers can accomplish,
+% by abusing defects that were not detected during testing,
+and vulnerability management to help prioritize and
+remediate known vulnerabilities. I will continue to serve this vision by
+advancing software testing and hardening in {\it established domains} of
+traditional {\it native software systems}, while also seeking to extend
+these efforts to {\it emerging domains} of {\it agentic software systems}.
+
+\par\medskip
+{\noindent$\blacktriangleright$~\textbf{Native Software Systems.}}
+In testing, I will extend \texttt{\stratofuzz} beyond satellite
+communications to other complete protocol stacks with inter-layer temporal
+dependencies. I will examine which dependencies a model must capture to
+reach deeper protocol states and detect when an implementation incorrectly
+accepts or rejects a message. I will also bring stateful testing to the
+kernel. A thesis I currently supervise, \textit{Uncovering Temporal Bugs
+through Stateful Fuzzing}, investigates whether tracking object lifetimes
+across sequences of kernel operations can reveal use-after-free errors that
+tests of individual operations would miss. The connection to my earlier
+work on REST APIs is the role of resource lifetime: just as my active
+checkers tested whether a resource remained accessible after deletion, this
+work tests whether a kernel object remains accessible after it has been
+freed. In hardening, I will build on \texttt{\eclipse}, \texttt{\fineibt},
+and \texttt{\mystes} to investigate how compiler analysis and binary
+rewriting can use hardware mechanisms such as Intel CET, Intel MPK, and
+CHERI capabilities to enforce least privilege at component boundaries.
+I will evaluate which restrictions on control flow and memory access each
+mechanism can enforce and at what cost.
+
+\par\medskip
+{\noindent$\blacktriangleright$~\textbf{Agentic Software Systems.}}
+I am extending this agenda to the software stacks built around AI agents.
+In these stacks, a language model proposes actions, while an agent harness
+schedules their execution, maintains shared state, and mediates access to
+tools and operating system resources. Harnesses are thus becoming the
+runtimes on which developers build agentic applications. Their decisions
+about when a task is complete, what state survives a context change, and
+which permissions a tool inherits can affect every application built on
+top of them. A model may select the appropriate tool and still produce
+an unintended outcome if the harness executes the call twice or grants
+it access to the wrong resource. The rapid adoption of these runtimes
+makes it important to test and harden them before applications come to
+depend on execution and security guarantees that the harnesses have yet
+to establish. At the University of Athens, I already supervise undergraduate
+theses on state management in agent harnesses, scheduling agent workloads
+on memory-constrained devices, and hardening open-weight models against
+unknown backdoors. These projects contribute to three complementary
+directions.
 
 \par\medskip
 {\noindent~\circled{1}~\textbf{Stateful Testing of Concurrent Agent Systems.}}
-Agent harnesses and multi-agent applications are stateful, concurrent systems.
-Agents can share task state, run tools in parallel, and retry operations whose
-outcomes are uncertain. A late tool response can overwrite a newer result,
-two agents can act on the same stale state, and a retry can duplicate an
-external action. \texttt{\restler} showed how to infer dependencies and use feedback to
-reach service states that isolated requests miss. I will build on that work
-by combining stateful fuzzing with software model checking. I will model task
-state, tool calls, and their dependencies, then use bounded model checking to
-explore event orderings involving parallel calls, timeouts, and cancellations.
-I will use the resulting schedules to guide fuzzing of real harnesses and
-multi-agent applications, checking properties such as whether cancelled tasks
-stop producing side effects and whether concurrent updates preserve task
-state. The goal is to produce reproducible traces that identify both the
-violated property and the event ordering that triggered it.
+Agent harnesses coordinate concurrent operations whose outcomes may be
+uncertain. A late tool response can overwrite a newer result, and a retry
+after a timeout can repeat an external action that has already succeeded.
+These errors can span several steps. For example, if context compaction
+discards the record of a completed tool call, a later step may repeat the
+action even though the original call succeeded. Building on the dependency
+inference and feedback-driven exploration I introduced with \texttt{\restler},
+I will combine stateful fuzzing with bounded model checking to investigate
+such failures. I will model task state, tool calls, and their dependencies
+and use the model to generate schedules involving parallel calls, timeouts,
+and cancellations. Replaying a schedule on a real harness will let me test
+a specific property, such as whether a late response can initiate a new
+action after its task has been cancelled. The goal is to produce a
+reproducible trace that identifies the violated property and the sequence
+of events that led to the violation.
 
 \par\medskip
 {\noindent~\circled{2}~\textbf{Operating System Abstractions for Agentic Workloads.}}
-When mobile applications began relying on new platform services, my POSIX
-study measured how applications used existing operating system abstractions and
-where they depended on platform-specific interfaces. Agentic workloads may
-signal a similar shift. A single task can combine accelerator-backed inference,
-large model weights and inference caches, and short-lived tool processes that
-access files, networks, and external services. I will trace representative
-agent applications across local and hosted inference to measure which POSIX
-interfaces they use, which operations go through runtimes or device drivers,
-and where those interfaces impose overhead or require broad permissions. I
-will use these measurements to assess where existing interfaces suffice and
-where new abstractions could improve performance or make least privilege
-easier to enforce. Candidates include resource accounting across inference and
-tool processes and revocable access to resources for the duration of a task.
+In an earlier study~\cite{posix_eurosys16}, my collaborators and I used
+static and dynamic analysis to measure POSIX usage on Android, OS~X, and
+Ubuntu and found that common needs such as interprocess communication had
+led to different platform-specific abstractions. I will revisit this
+question for agentic workloads, where a single task can span an inference
+runtime serving several tasks and short-lived tool processes that access
+files, networks, and external services. This makes the task a useful unit
+for studying both resource consumption and authority. For example, how
+much inference time and memory should be attributed to one task, and when
+should a tool lose access to a file opened on that task's behalf? By tracing
+applications that use local or hosted inference, I will measure which
+operations pass through POSIX interfaces, which are mediated by runtimes
+or device drivers, and where existing interfaces impose overhead or require
+broader permissions than a task needs. These measurements will guide my
+investigation of two candidate abstractions: resource accounting across
+the processes that serve a task, and permissions that can be revoked when
+the task ends.
 
 \par\medskip
 {\noindent~\circled{3}~\textbf{Hardening of Agentic Systems.}}
-The ability to run inference on their own infrastructure and fine-tune models
-for specific tasks may lead more organizations to deploy open-weight models
-in the coming years.
-Agentic systems can incorporate third-party open-weight models whose behavior
-changes when an input activates a hidden backdoor. In a system that can invoke
-tools, a triggered response can lead to actions that affect files or external
-services. In \texttt{\pixeldp}, I helped develop certified robustness guarantees against
-bounded input perturbations and designed a small hardened component that could
-be placed in front of an existing model. I will investigate whether similar
-architectures can reduce the likelihood of activating unknown backdoors while
-preserving the information an agent needs to complete its task. I will also
-study which guarantees a harness can enforce on tool use even if the model's
-behavior changes. I will evaluate these protections by measuring backdoor
-activation, policy violations, and legitimate task completion.
+When an agent uses a third-party open-weight model, an input that activates
+a hidden backdoor can change which tool the agent invokes, which arguments
+it supplies, and which files or external services it affects. Because the
+trigger may be unknown in advance, I will investigate protections at both
+the model and the harness. Drawing on the hardened front end I designed in
+\texttt{\pixeldp}, I will study whether a component placed before an
+existing model can reduce the likelihood of activating a backdoor while
+preserving the information the agent needs to complete its task. Drawing
+on \texttt{\sysxchg} and \texttt{\mystes}, I will investigate which
+least-privilege restrictions a harness can enforce on tool calls even
+after a backdoor has been activated. For example, authorization to invoke
+a file-access tool for one task should limit which files the tool can
+read or modify on that task's behalf. I will evaluate these protections
+by measuring how often a backdoor is activated, whether the resulting
+tool calls violate policy, and whether legitimate tasks still complete
+successfully.
 
 \renewcommand{\refname}{References}
 \small{
