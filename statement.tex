@@ -77,20 +77,15 @@
 Software underpins every aspect of modern society, from the economy
 and politics to science and education. Today's software systems, however, are
 complex conglomerates of components that span multiple layers of
-abstraction
-%---from operating systems to cloud services that run on top of them,
-%to applications serving end-users that may depend on multiple such cloud
-%services---
-and are often developed and maintained by different teams or
+abstraction and are often developed and maintained by different teams or
 organizations. When these components are integrated, mismatches in design
 and implementation assumptions can lead to errors that cause failures or
 introduce vulnerabilities, putting an entire system at risk. Unfortunately,
-the recent
-rapid adoption of agentic software development has further amplified this
-challenge by enabling teams to generate vast amounts of code from
-natural-language specifications. How, then, can we ensure that software
-systems remain trustworthy in the face of both benign failures and deliberate
-attacks?
+the recent rapid adoption of agentic software development has further amplified
+this challenge by enabling teams to generate vast amounts of code from
+natural-language specifications. How, then, can we {\bf ensure that software
+systems remain trustworthy in the face of benign failures and deliberate
+attacks?}
 
 % It is therefore of paramount importance to
 % \textbf{ensure that software systems remain trustworthy}
@@ -830,8 +825,8 @@ two of the avenues I intend to pursue in the near future
 include detecting and mitigating temporal bugs in the Linux kernel as well as
 exploring how compilers and hardware can work together to isolate software
 components. On the first front, I am currently supervising a thesis whose
-goal is to uncover temporal bugs, such as use-after-free and
-time-of-check-to-time-of-use errors in the Linux kernel by using
+goal is to uncover temporal bugs, such as use-after-free (UAF) and
+time-of-check-to-time-of-use (TOCTOU) errors in the Linux kernel by using
 stateful fuzzing. The core questions we seek to answer are: whether model-based,
 stateful testing can expose temporal errors by tracking how object lifetimes
 and shared state evolve across kernel operations; and how much can
@@ -849,80 +844,96 @@ and which access permissions each requires.
 
 \par\medskip
 {\noindent$\blacktriangleright$~\textbf{Agentic Software Systems.}}
-I am extending this agenda to the software stacks built around AI agents.
-In these stacks, a language model proposes actions, while an agent harness
-schedules their execution, maintains shared state, and mediates access to
-tools and operating system resources. Harnesses are thus becoming the
-runtimes on which developers build agentic applications. Their decisions
-about when a task is complete, what state survives a context change, and
-which permissions a tool inherits can affect every application built on
-top of them. A model may select the appropriate tool and still produce
-an unintended outcome if the harness executes the call twice or grants
-it access to the wrong resource. The rapid adoption of these runtimes
-makes it important to test and harden them before applications come to
-depend on execution and security guarantees that the harnesses have yet
-to establish. At the University of Athens, I already supervise undergraduate
-theses on state management in agent harnesses, scheduling agent workloads
-on memory-constrained devices, and hardening open-weight models against
-unknown backdoors. These projects contribute to three complementary
-directions.
+In agentic software systems, I am particularly passionate about establishing
+my vision that AI agents must be tested for errors and hardened against classes
+of attacks, much as we have tested and hardened traditional software systems.
+In recent years, much of the effort in developing AI agents has gone
+into training and fine-tuning the large language models that power them. As
+these models mature, I expect the attention to shift toward the trustworthiness
+of agent harnesses, the runtimes that turn model decisions into actions. Indeed,
+agent harnesses are complex concurrent systems in which task scheduling, tool
+execution, and model invocations interact asynchronously within a continuous
+reasoning-and-action loop.
+% that feeds tool results back to the model to guide its next action.
+This complexity, coupled with the rapid pace of
+harness development, makes errors easy to introduce and
+difficult to detect. (For example, in December~2026, OpenAI's Codex issue
+tracker recorded
+$\approx 30\mathrm{K}$ open issues and $\approx 15\mathrm{K}$ closed
+issues~\cite{codex_issue_tracker_2026}.) Therefore, one of the questions I intend
+to focus on how to develop techniques for automated
+testing of agent harnesses.
+Furthermore, as smaller, open-weight models will start making
+local inference practical on commodity hardware and conventional operating
+systems, I anticipate that more organizations and end-users will run agentic
+applications locally. This raises two further questions: how well do
+existing operating system abstractions support agentic workloads that span
+inference, tool execution, and coordination among agents? And how can
+a harness protect the application assuming untrusted open-weight models, which
+may have unknown backdoor triggers? I intend to
+seek answers to these questions through three complementary directions.
 
 \par\medskip
-{\noindent~\circled{1}~\textbf{Stateful Testing of Concurrent Agent Systems.}}
-Agent harnesses coordinate concurrent operations whose outcomes may be
-uncertain. A late tool response can overwrite a newer result, and a retry
-after a timeout can repeat an external action that has already succeeded.
-These errors can span several steps. For example, if context compaction
-discards the record of a completed tool call, a later step may repeat the
-action even though the original call succeeded. Building on the dependency
-inference and feedback-driven exploration I introduced with \texttt{\restler},
-I will combine stateful fuzzing with bounded model checking to investigate
-such failures. I will model task state, tool calls, and their dependencies
-and use the model to generate schedules involving parallel calls, timeouts,
-and cancellations. Replaying a schedule on a real harness will let me test
-a specific property, such as whether a late response can initiate a new
-action after its task has been cancelled. The goal is to produce a
-reproducible trace that identifies the violated property and the sequence
-of events that led to the violation.
+{\noindent~\circled{1}~\textbf{Testing of Agent Harnesses.}}
+I want to establish stateful, model-based testing of agent harnesses as a
+research direction, drawing on my past experience on
+stateful, model-based testing. The domains
+within which I have designed testing techniques for over the last decade, 
+had systems whose core common attribute was that the behavior of a request
+or message depends on the state left by earlier interactions.
+The same principle
+applies to agent harnesses, with the added challenge that model outputs,
+tool responses, and user input arrive asynchronously within a continuous
+reasoning-and-action loop. Over the next years, I intend to focus on
+how to develop new techniques targeted for automated testing of agent harnesses.
+Specifically, I will: (i) investigate what common structure diffrent
+agent harnesses share and what execution feedback can be used to guide
+state space exploration (akin to what I addressed in my Ph.D.
+dissertation~\cite{dissertation} on the domain of cloud services);
+(ii) conduct an empirical study to derive test oracles for common
+harness errors; and (iii) develop a unified approach to test
+generation and oracle checking across different agent harnesses.
 
 \par\medskip
 {\noindent~\circled{2}~\textbf{Operating System Abstractions for Agentic Workloads.}}
-In an earlier study~\cite{posix_eurosys16}, my collaborators and I used
-static and dynamic analysis to measure POSIX usage on Android, OS~X, and
-Ubuntu and found that common needs such as interprocess communication had
-led to different platform-specific abstractions. I will revisit this
-question for agentic workloads, where a single task can span an inference
-runtime serving several tasks and short-lived tool processes that access
-files, networks, and external services. This makes the task a useful unit
-for studying both resource consumption and authority. For example, how
-much inference time and memory should be attributed to one task, and when
-should a tool lose access to a file opened on that task's behalf? By tracing
-applications that use local or hosted inference, I will measure which
-operations pass through POSIX interfaces, which are mediated by runtimes
-or device drivers, and where existing interfaces impose overhead or require
-broader permissions than a task needs. These measurements will guide my
-investigation of two candidate abstractions: resource accounting across
-the processes that serve a task, and permissions that can be revoked when
-the task ends.
+The Portable Operating System Interface (POSIX) defines a set of
+fundamental abstractions for building applications portable across Unix-like
+systems. Since its creation
+over 30 years ago, its core abstractions have
+changed relatively little. Meanwhile, applications and the computing
+platforms they run on have changed dramatically. In a measurement
+study conducted during the early years of my Ph.D., my collaborators and
+I found that modern mobile
+and desktop applications relied on platform-specific frameworks to meet
+common needs such as interprocess communication and event scheduling, limiting
+the portability that POSIX was designed to provide~\cite{posix_eurosys16}. 
+Building on this line of work, as smaller open-weight models will make local
+inference practical on commodity hardware, my goal is to investigate how well
+traditional operating system abstractions serve single- and
+multi-agent application workloads, as well as which new abstractions these
+workloads
+may require for asynchronous interprocess communication, event delivery,
+and task scheduling.
 
 \par\medskip
-{\noindent~\circled{3}~\textbf{Hardening of Agentic Systems.}}
-When an agent uses a third-party open-weight model, an input that activates
-a hidden backdoor can change which tool the agent invokes, which arguments
-it supplies, and which files or external services it affects. Because the
-trigger may be unknown in advance, I will investigate protections at both
-the model and the harness. Drawing on the hardened front end I designed in
-\texttt{\pixeldp}, I will study whether a component placed before an
-existing model can reduce the likelihood of activating a backdoor while
-preserving the information the agent needs to complete its task. Drawing
-on \texttt{\sysxchg} and \texttt{\mystes}, I will investigate which
-least-privilege restrictions a harness can enforce on tool calls even
-after a backdoor has been activated. For example, authorization to invoke
-a file-access tool for one task should limit which files the tool can
-read or modify on that task's behalf. I will evaluate these protections
-by measuring how often a backdoor is activated, whether the resulting
-tool calls violate policy, and whether legitimate tasks still complete
-successfully.
+{\noindent~\circled{3}~\textbf{Hardening of Agent Harnesses.}}
+Running an agent locally gives an organization control over where inference
+takes place, but the application may still rely on third-party model weights.
+How confident can we be that a backdoor hidden in such weights cannot be turned
+against the application? If an input activates a hidden backdoor, the
+consequence can extend beyond an incorrect response: the agent may select a
+different tool, disclose a file, or modify external state. Building on
+\texttt{\pixeldp}~\cite{pixeldp}, I am supervising a thesis in collaboration
+with researchers at the University of British Columbia in Vancouver, including
+a PixelDP co-author, to investigate whether techniques from differential
+privacy can make prompting more robust to unknown backdoor triggers. Can a
+randomized transformation of the prompt reduce the likelihood of activating a
+backdoor while preserving the information needed for the legitimate task? At
+the harness level, I will draw on my work on least-privilege enforcement to
+study which restrictions on tool use remain effective even after a backdoor
+activates.
+% I will evaluate these protections by measuring trigger activation,
+% tool-policy violations, and legitimate task completion.
 
 \renewcommand{\refname}{References}
 \small{
