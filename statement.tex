@@ -809,7 +809,7 @@ dependency was used and which outputs it may have affected.
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
 
 \Needspace{13\baselineskip}
-\vspace{-0.5em}
+\vspace{-0.7em}
 \section{Future Directions}
 \vspace{-0.5em}
 My work over the past decade has sought
@@ -826,24 +826,26 @@ systems.
 \par\medskip
 {\noindent$\blacktriangleright$~\textbf{Native Software Systems.}}
 In native software systems,
-two of the avenues that I intend to pursue in the near future
+two of the avenues I intend to pursue in the near future
 include detecting and mitigating temporal bugs in the Linux kernel as well as
 exploring how compilers and hardware can work together to isolate software
 components. On the first front, I am currently supervising a thesis whose
-goal is to uncover temporal bugs, such as use-after-free (UAF) and
-time-of-check-to-time-of-use (TOCTOU) errors in the Linux kernel by using
+goal is to uncover temporal bugs, such as use-after-free and
+time-of-check-to-time-of-use errors in the Linux kernel by using
 stateful fuzzing. The core questions we seek to answer are: whether model-based,
 stateful testing can expose temporal errors by tracking how object lifetimes
 and shared state evolve across kernel operations; and how much can
-partial-order reduction narrow the search while preserving the execution
-orderings that matter. In parallel, on the second front, I plan to build on
-my previous experience with \texttt{\eclipse}, \texttt{\fineibt},
-and \texttt{mystes} to explore how compiler-assisted techniques combined with
-hardware features, such as Intel CET, Intel MPK, and CHERI capabilities, can be
-used to enforce the principle of least privilege across application component
-boundaries, containing the effects of a compromised component while preserving
-legitimate interactions with minimum runtime overhead.
-% and the application changes they may require.
+partial-order reduction narrow the search space.
+In parallel, on the second front, I plan to build on my experience
+with \texttt{\eclipse}, \texttt{\fineibt}, and \texttt{\mystes} to explore
+how compiler-assisted techniques and CHERI capabilities can be used to enforce 
+the PoLP across
+component boundaries within a single address space. In \texttt{\mystes},
+we combined Intel MPK with sandboxing to protect a system-call interposer
+from compromised application code. I will investigate whether CHERI
+capabilities can enforce that isolation boundary, how precisely compiler
+analysis can identify which data the application and interposer must share,
+and which access permissions each requires.
 
 \par\medskip
 {\noindent$\blacktriangleright$~\textbf{Agentic Software Systems.}}
