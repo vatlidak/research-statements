@@ -829,8 +829,8 @@ goal is to uncover temporal bugs, such as use-after-free (UAF) and
 time-of-check-to-time-of-use (TOCTOU) errors in the Linux kernel by using
 stateful fuzzing. The core questions we seek to answer are: whether model-based,
 stateful testing can expose temporal errors by tracking how object lifetimes
-and shared state evolve across kernel operations; and how much can
-partial-order reduction narrow the search space.
+and shared state evolve across kernel operations; and how much
+partial-order reduction can narrow the search space.
 In parallel, on the second front, I plan to build on my experience
 with \texttt{\eclipse}, \texttt{\fineibt}, and \texttt{\mystes} to explore
 how compiler-assisted techniques and CHERI capabilities can be used to enforce 
@@ -876,7 +876,7 @@ seek answers to these questions through three complementary directions.
 \par\medskip
 {\noindent~\circled{1}~\textbf{Testing of Agent Harnesses.}}
 The domains
-within which I have designed testing techniques for over the last decade, 
+within which I have designed testing techniques for over the last decade
 had systems whose core common attribute was that the behavior of a request
 or message depends on the state left by earlier interactions.
 The same principle
@@ -888,7 +888,7 @@ new research direction.
 % , drawing on my past experience on stateful, model-based testing.
 Over the next years, I intend to focus on
 how to develop new techniques targeted for automated testing of agent harnesses.
-Specifically, I will: (i) investigate what common structure diffrent
+Specifically, I will: (i) investigate what common structure different
 agent harnesses share and what execution feedback can be used to guide
 state space exploration (akin to what I addressed in my Ph.D.
 dissertation~\cite{dissertation} on the domain of cloud services);
@@ -918,24 +918,24 @@ may require for asynchronous interprocess communication, event delivery,
 and task scheduling.
 
 \par\medskip
-{\noindent~\circled{3}~\textbf{Hardening of Agent Harnesses.}}
-Running an agent locally gives an organization control over where inference
-takes place, but the application may still rely on third-party model weights.
-How confident can we be that a backdoor hidden in such weights cannot be turned
-against the application? If an input activates a hidden backdoor, the
-consequence can extend beyond an incorrect response: the agent may select a
-different tool, disclose a file, or modify external state. Building on
-\texttt{\pixeldp}~\cite{pixeldp}, I am supervising a thesis in collaboration
-with researchers at the University of British Columbia in Vancouver, including
-a PixelDP co-author, to investigate whether techniques from differential
-privacy can make prompting more robust to unknown backdoor triggers. Can a
-randomized transformation of the prompt reduce the likelihood of activating a
-backdoor while preserving the information needed for the legitimate task? At
-the harness level, I will draw on my work on least-privilege enforcement to
-study which restrictions on tool use remain effective even after a backdoor
-activates.
-% I will evaluate these protections by measuring trigger activation,
-% tool-policy violations, and legitimate task completion.
+{\noindent~\circled{3}~\textbf{Hardening of Agentic Systems.}}
+As smaller open-weight models will make local inference practical,
+more organizations will run agentic applications on their own infrastructure
+to regain control over their data. However, third-party models may
+contain hidden backdoors that a particular input activates, causing the
+model to perform a malicious sequence of tool calls that discloses sensitive
+information, or modifies external or internal
+state with detrimental consequences. Therefore, protecting
+agentic systems against such settings requires both reducing the likelihood
+of backdoor activation as well as limiting what the model can do if a trigger
+succeeds. In \texttt{\pixeldp}, we used differential privacy to certify
+that a model's prediction remains unchanged under bounded input
+perturbations. In the same spirit, along with collaborators from the University
+of British Columbia in Vancouver, including one of my \texttt{\pixeldp}
+co-authors, I am investigating whether a similar hardening approach can
+be deployed to protect agentic systems against unknown backdoor triggers,
+while preserving the information needed to sustain the utility of
+legitimate tasks.
 
 \renewcommand{\refname}{References}
 \small{
