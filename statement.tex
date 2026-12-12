@@ -859,9 +859,9 @@ This complexity, coupled with the rapid pace of
 harness development, makes errors easy to introduce and
 difficult to detect. (For example, in December~2026, OpenAI's Codex issue
 tracker recorded
-$\approx 30\mathrm{K}$ open issues and $\approx 15\mathrm{K}$ closed
+$\approx 30\mathrm{K}$ open issues and $\approx 14\mathrm{K}$ closed
 issues~\cite{codex_issue_tracker_2026}.) Therefore, one of the questions I intend
-to focus on how to develop techniques for automated
+to focus on is how to develop techniques for automated
 testing of agent harnesses.
 Furthermore, as smaller, open-weight models will start making
 local inference practical on commodity hardware and conventional operating
@@ -875,16 +875,18 @@ seek answers to these questions through three complementary directions.
 
 \par\medskip
 {\noindent~\circled{1}~\textbf{Testing of Agent Harnesses.}}
-I want to establish stateful, model-based testing of agent harnesses as a
-research direction, drawing on my past experience on
-stateful, model-based testing. The domains
+The domains
 within which I have designed testing techniques for over the last decade, 
 had systems whose core common attribute was that the behavior of a request
 or message depends on the state left by earlier interactions.
 The same principle
 applies to agent harnesses, with the added challenge that model outputs,
 tool responses, and user input arrive asynchronously within a continuous
-reasoning-and-action loop. Over the next years, I intend to focus on
+reasoning-and-action loop. Therefore,
+I want to establish stateful, model-based testing of agent harnesses as a
+new research direction.
+% , drawing on my past experience on stateful, model-based testing.
+Over the next years, I intend to focus on
 how to develop new techniques targeted for automated testing of agent harnesses.
 Specifically, I will: (i) investigate what common structure diffrent
 agent harnesses share and what execution feedback can be used to guide
